@@ -1,0 +1,20 @@
+Badger Bakery LLC
+1099 Transaction Detail Report
+January - December 2026
+
+,Date,Transaction Type,Num,Name,Memo/Description,Account,1099 Box,Amount
+NEC Box 1: Nonemployee compensation,,,,,,,,
+Jenna Torres Design LLC,,,,,,,,
+,01/15/2026,Bill Payment (Check),1043,Jenna Torres Design LLC,,Business Checking (5678),NEC Box 1: Nonemployee compensation,"1,200.00"
+Total for Jenna Torres Design LLC,,,,,,,,"$1,200.00"
+"Smith & Associates Law, PC",,,,,,,,
+,04/01/2026,Check,1049,"Smith & Associates Law, PC",,Business Checking (5678),NEC Box 1: Nonemployee compensation,"3,500.00"
+"Total for Smith & Associates Law, PC",,,,,,,,"$3,500.00"
+Total for NEC Box 1: Nonemployee compensation,,,,,,,,"$4,700.00"
+MISC Box 1: Rents,,,,,,,,
+Lakeshore Properties LLC,,,,,,,,
+,01/01/2026,Expense,,Lakeshore Properties LLC,,Business Checking (5678),MISC Box 1: Rents,"1,800.00"
+,02/01/2026,Expense,,Lakeshore Properties LLC,,Business Checking (5678),MISC Box 1: Rents,"1,800.00"
+Total for Lakeshore Properties LLC,,,,,,,,"$3,600.00"
+Total for MISC Box 1: Rents,,,,,,,,"$3,600.00"
+TOTAL,,,,,,,,"$8,300.00"

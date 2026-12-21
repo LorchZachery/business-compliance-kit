@@ -1,0 +1,15 @@
+Description,,Summary Amt.
+Beginning balance as of 01/01/2026,,"8,250.00"
+Total credits,,"5,000.00"
+Total debits,,"-12,600.00"
+Ending balance as of 12/31/2026,,"650.00"
+
+Date,Description,Amount,Running Bal.
+01/01/2026,Beginning balance as of 01/01/2026,,"8,250.00"
+02/14/2026,"Zelle payment to ANA RUIZ Conf# k9x8y7z6","-1,500.00","6,750.00"
+03/31/2026,"GUSTO DES:NET 260331 ID:7XX4471 INDN:BADGER BAKERY LLC CO ID:9138864001 CCD","-4,200.00","2,550.00"
+04/15/2026,"WI DEPT REVENUE DES:TAXPAYMNT ID:0001234 INDN:BADGER BAKERY LLC CO ID:1396006466 CCD","-900.00","1,650.00"
+05/01/2026,"Check 2051","-2,000.00","-350.00"
+06/01/2026,"Online Banking transfer from CHK 5678 Confirmation# 1234567890","5,000.00","4,650.00"
+07/01/2026,"Online Banking transfer to SAV 9012 Confirmation# 2345678901","-3,000.00","1,650.00"
+08/12/2026,"Zelle payment to SMITH ASSOCIATES LAW for ""retainer""; Conf# abc999","-1,000.00","650.00"

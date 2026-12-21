@@ -1,0 +1,15 @@
+PODS:
+  - FirebaseAnalytics (10.29.0):
+    - FirebaseCore (~> 10.0)
+  - FirebaseCore (10.29.0)
+  - Google-Mobile-Ads-SDK (11.10.0)
+  - Sentry (8.36.0):
+    - Sentry/Core (= 8.36.0)
+  - Sentry/Core (8.36.0)
+
+DEPENDENCIES:
+  - FirebaseAnalytics
+  - Google-Mobile-Ads-SDK
+  - Sentry
+
+COCOAPODS: 1.15.2

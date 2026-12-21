@@ -1,0 +1,13 @@
+// !$*UTF8*$!
+{
+	objects = {
+		1A2B3C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ageapp;
+			};
+			name = Debug;
+		};
+	};
+}

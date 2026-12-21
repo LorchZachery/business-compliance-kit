@@ -1,0 +1,18 @@
+{
+  "name": "business-compliance-kit",
+  "owner": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "metadata": {
+    "description": "Business Compliance Kit: 1099s, AI hiring notices, the right to a human agent, app age verification, Android developer verification and app launch review in one plugin."
+  },
+  "plugins": [
+    {
+      "name": "business-compliance-kit",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Six compliance tools in one plugin: 1099 sorter, AI hiring notice kit, talk to a human (AB 1609), app store age verification, Android developer verification, app business review. Not legal or tax advice."
+    }
+  ]
+}

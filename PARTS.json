@@ -1,0 +1,32 @@
+{
+  "1099-contractor-sorter": {
+    "version": "1.0.0",
+    "source": "1099-contractor-sorter",
+    "commit": "79fed2d"
+  },
+  "ai-hiring-notice-kit": {
+    "version": "1.0.0",
+    "source": "ai-hiring-notice-kit",
+    "commit": "b122583"
+  },
+  "talk-to-a-human": {
+    "version": "1.0.0",
+    "source": "talk-to-a-human",
+    "commit": "1ba0c0f"
+  },
+  "app-store-age-verification": {
+    "version": "1.0.2",
+    "source": "app-store-age-verification",
+    "commit": "0ba87f4"
+  },
+  "android-developer-verification": {
+    "version": "1.0.3",
+    "source": "android-developer-verification",
+    "commit": "f359d74"
+  },
+  "app-business-review": {
+    "version": "1.0.3",
+    "source": "app-business-review",
+    "commit": "ca1f4de"
+  }
+}

@@ -1,0 +1,30 @@
+Lorch Test Co
+Transaction List by Vendor
+"January 1 - December 31, 2026"
+
+,Date,Transaction Type,Num,Memo/Description,Account,Amount
+Jenna Torres Design,,,,,,
+,03/01/2026,Bill,101,Logo design,Contract labor,800.00
+,03/15/2026,Bill Payment (Check),2001,Logo design,Checking,800.00
+,06/10/2026,Check,2002,Brochure layout,Contract labor,"1,250.00"
+,11/20/2026,Expense,,Social graphics,Contract labor,400.00
+Total for Jenna Torres Design,,,,,,"2,450.00"
+Apex Web Solutions Inc.,,,,,,
+,02/01/2026,Check,1990,Website build,Contract labor,"6,000.00"
+Total for Apex Web Solutions Inc.,,,,,,"6,000.00"
+Bob Nguyen,,,,,,
+,04/04/2026,Check,2010,Plumbing at shop,Repairs,950.00
+,09/09/2026,Expense,,Fixture install,Repairs,800.00
+Bob Nguyen,,,,,,
+Smith & Rao LLP,,,,,,
+,05/05/2026,Check,2020,Contract review,Legal & professional fees,"1,800.00"
+Brightline Office Supply,,,,,,
+,07/07/2026,Check,2030,Paper and toner,Office supplies,"2,400.00"
+Mesa Property Group,,,,,,
+,01/01/2026,Check,1980,January rent,Rent or lease,"1,500.00"
+,02/01/2026,Check,1981,February rent,Rent or lease,"1,500.00"
+Northwind Design LLC,,,,,,
+,08/15/2026,Credit Card Expense,,Ad creative,Contract labor,"3,000.00"
+Carla Mendes,,,,,,
+,12/30/2025,Check,1970,December 2025 shoot,Contract labor,"2,500.00"
+,10/10/2026,Check,2040,Event photos,Contract labor,"1,700.00"

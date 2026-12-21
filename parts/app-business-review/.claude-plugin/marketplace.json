@@ -1,0 +1,25 @@
+{
+  "name": "app-business-review",
+  "owner": {
+    "name": "Lorch Labs LLC"
+  },
+  "metadata": {
+    "description": "App business review: a pre-launch legal, privacy, app store, business setup and hosting cost review for iOS, Android and web apps.",
+    "version": "1.0.3"
+  },
+  "plugins": [
+    {
+      "name": "app-business-review",
+      "source": "./",
+      "description": "Pre-launch business review of your app: legal and privacy, App Store / Google Play rejection risks, privacy label and Data safety drafts, business setup, hosting cost per user.",
+      "author": {
+        "name": "Lorch Labs LLC",
+        "url": "https://lorchlabs.com"
+      },
+      "homepage": "https://github.com/LorchZachery/app-business-review",
+      "repository": "https://github.com/LorchZachery/app-business-review",
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ]
+}

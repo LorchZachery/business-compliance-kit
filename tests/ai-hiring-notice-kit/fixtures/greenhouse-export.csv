@@ -1,0 +1,7 @@
+Candidate ID,First Name,Last Name,Email,Job,Location,Current Stage,Status,Rejection Reason,Rejected At,Match Score,Source
+1001,Ana,Ruiz,ana.ruiz@example.com,Dental Hygienist,"Denver, CO",Application Review,Rejected,Lacks required license,2027-01-12 14:02:11,42,Indeed
+1002,Ben,Okafor,ben.o@example.com,Dental Hygienist,"Boulder, Colorado",Phone Screen,Active,,,88,LinkedIn
+1003,Chloe,Nguyen,chloe.n@example.com,Front Desk Coordinator,"Los Angeles, CA",Application Review,Rejected,,2027-01-15 09:30:00,55,Company site
+1004,Dev,Patel,dev.p@example.com,Front Desk Coordinator,"Fort Collins, CO 80521",Application Review,Rejected,,01/20/2027,61,Indeed
+1005,Ella,Moore,ella.m@example.com,Dental Hygienist,,Application Review,Rejected,Not available weekends,2027-01-21,30,Referral
+1006,Femi,Adeyemi,femi.a@example.com,Dental Hygienist,"Aurora, CO",Offer,Hired,,,93,Indeed

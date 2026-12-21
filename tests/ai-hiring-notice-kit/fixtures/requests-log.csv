@@ -1,0 +1,6 @@
+request_id,person,email,law,request_type,received,channel,decision_date,tool,status,extension_notice_sent,responded,handled_by,notes
+R1,Ana Ruiz,ana.ruiz@example.com,CO,More information about the tool,2027-01-20,web form,2027-01-12,Match Score,open,,,,
+R2,Dev Patel,dev.p@example.com,Colorado,Human review,2027-01-25,email,2027-01-20,Knockout questions,open,,,,
+R3,Dev Patel,dev.p@example.com,CO,Data access,2027-01-02,email,,,open,yes,,,
+R4,Chloe Nguyen,chloe.n@example.com,CA,opt-out,2027-01-28,web form,,,open,,,,
+R5,Old,old@example.com,CO,info,2027-01-01,email,,,done,,2027-01-05,,

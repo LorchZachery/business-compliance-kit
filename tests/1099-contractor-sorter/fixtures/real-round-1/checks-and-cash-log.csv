@@ -1,0 +1,9 @@
+﻿Date,Paid To,Amount,Method,Memo
+1/5/2026,Acme Cleaning Services Inc,$450.00,Check,window cleaning
+3/14/2026,Tom Becker,"$1,500.00",Cash,event photos
+4/1/2026,Tom Becker,($200.00),Cash,refund of overpayment
+9/1/2026,J. Torres,$300.00,Check,logo tweak
+10/2/2026,Priya Patel,$900.00,Check,blog posts
+12/31/2026,Dave's Plumbing,$650.00,Check,water heater install
+,,,,
+,Total,"$3,600.00",,

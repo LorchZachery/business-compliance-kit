@@ -1,0 +1,18 @@
+{
+  "name": "1099-contractor-sorter",
+  "owner": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "metadata": {
+    "description": "1099 Contractor Sorter: who needs a 1099-NEC or 1099-MISC for 2026 payments, from your own exports."
+  },
+  "plugins": [
+    {
+      "name": "1099-contractor-sorter",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Sort a year of payment exports into who needs a 1099 under the new $2,000 threshold, with state rules, W-9 requests and due dates. Not tax advice."
+    }
+  ]
+}

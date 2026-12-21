@@ -1,0 +1,144 @@
+{
+  "last_verified": "2026-12-17",
+  "note": "Single source of truth for applicability.py. references/laws.md mirrors this file; update both together. Not legal advice.",
+  "laws": [
+    {
+      "id": "tx-sb2420",
+      "name": "Texas SB 2420, App Store Accountability Act",
+      "state": "TX",
+      "model": "app_store",
+      "citation": "Tex. Bus. & Com. Code ch. 121",
+      "effective": "2026-01-01",
+      "status": "in_effect",
+      "status_note": "Enforceable since the Fifth Circuit stayed the preliminary injunction on 2026-06-04 (SCOTUS denied vacatur 2026-07-06). Appeal argued 2026-08-04; no merits ruling found as of 2026-11-19 (re-check). Apple applies it to new Texas Apple Accounts from 2026-06-04; Google Play returns signals for eligible Texas users.",
+      "enforcement": "Violation is a deceptive trade practice under the Texas DTPA (sec. 121.101). Sources disagree on whether private suits are available.",
+      "exemptions": [],
+      "duties": [
+        {"id": "tx-rating", "text": "Assign the app an age rating and give each store the rating plus the content that led to it (sec. 121.052).", "when": "always"},
+        {"id": "tx-iap-rating", "text": "Also rate each in-app purchase and give stores those ratings and reasons (sec. 121.052).", "when": "has_iap"},
+        {"id": "tx-significant-change", "text": "Notify each store before a significant change to terms or privacy policy: new types of personal data collected, stored or shared, or a material change to functionality or user experience (sec. 121.053). Apple also treats an age-rating change as significant for Texas. Minors must get parental consent before using the changed app.", "when": "always"},
+        {"id": "tx-verify", "text": "Build a system that uses the store's age-category and parental-consent data (Declared Age Range / Play Age Signals) to verify the user's age category and, for minors, parental consent (sec. 121.054).", "when": "always"},
+        {"id": "tx-limit-use", "text": "Use store age data only to enforce age restrictions, comply with law, and set safety defaults; delete the store-provided personal data once verification is complete (sec. 121.055).", "when": "always"},
+        {"id": "tx-no-share", "text": "Do not share or disclose age data acquired under the Act (sec. 121.056(a)(3)).", "when": "always"},
+        {"id": "tx-no-tos-vs-minor", "text": "Do not enforce terms of service against a minor who agreed without verified parental consent (sec. 121.056(a)(1)).", "when": "has_accounts"},
+        {"id": "tx-revocation", "text": "Handle consent revocation: Apple sends the RESCIND_CONSENT App Store Server Notification and blocks launch; Google lists revoked approvals by installId in Play Console.", "when": "always"}
+      ],
+      "sources": [
+        {"url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB02420F.htm", "date": "2025-05-27"},
+        {"url": "https://law.justia.com/cases/federal/appellate-courts/ca5/25-51073/25-51073-2026-06-04.html", "date": "2026-06-04"},
+        {"url": "https://www.scotusblog.com/2026/07/supreme-court-allows-texas-to-enforce-law-requiring-age-verification-and-parental-consent-on-app/", "date": "2026-07-06"},
+        {"url": "https://developer.apple.com/news/?id=sg176nne", "date": "2026-06-03"}
+      ]
+    },
+    {
+      "id": "ut-sb142",
+      "name": "Utah SB 142, App Store Accountability Act (amended by HB 498, 2026)",
+      "state": "UT",
+      "model": "app_store",
+      "citation": "Utah Code 13-76-101 et seq.",
+      "effective": "2027-05-06",
+      "status": "upcoming",
+      "status_note": "HB 498 (signed 2026-03-18) moved store and developer duties and the private right of action to 2027-05-06. Apple's 2026-02-24 developer post still said 2026-05-06; check Apple's current behavior. CCIA's suit was voluntarily dismissed 2026-04-21.",
+      "enforcement": "Private right of action for harmed minors or parents: greater of actual damages or $1,000 per violation plus fees (13-76-401). Safe harbor for good-faith reliance on store data if the developer otherwise complied (13-76-402).",
+      "exemptions": [],
+      "duties": [
+        {"id": "ut-verify", "text": "Verify age category and parental consent through the store at download, at purchase, at first launch of a pre-installed app, and on a significant change (13-76-202).", "when": "always"},
+        {"id": "ut-recheck-limit", "text": "Do not prompt the user to re-verify age more than once every 12 months, except on suspected account transfer or misuse or at new-account creation. The platform call on each launch returns the cached answer without a new prompt; confirm with counsel that it is not a re-request.", "when": "always"},
+        {"id": "ut-lowest-category", "text": "When store data and your own data disagree, default to the lower age category.", "when": "always"},
+        {"id": "ut-significant-change", "text": "Notify stores of significant changes (material terms or privacy-policy change that changes data categories, a rating or content-descriptor change, or newly added in-app purchases or ads).", "when": "always"},
+        {"id": "ut-limit-use", "text": "Use age data only for age limits, legal compliance and safety; never share it.", "when": "always"},
+        {"id": "ut-no-tos-vs-minor", "text": "Do not enforce terms of service against a minor without verified parental consent.", "when": "has_accounts"}
+      ],
+      "sources": [
+        {"url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0498.pdf", "date": "2026-03-18"},
+        {"url": "https://www.privacyworld.blog/2026/11/app-store-age-verification-laws-your-questions-answered-updated/", "date": "2026-11-19"},
+        {"url": "https://developer.apple.com/news?id=f5zj08ey", "date": "2026-02-24"}
+      ]
+    },
+    {
+      "id": "la-hb570",
+      "name": "Louisiana app store act (HB 570 of 2025, repealed and re-enacted by HB 977 / Act 185 of 2026)",
+      "state": "LA",
+      "model": "app_store",
+      "citation": "La. R.S. 51:1771 et seq. (section numbers after Act 185 not verified)",
+      "effective": "2027-07-01",
+      "status": "upcoming",
+      "status_note": "HB 570 (Act 481) would have taken effect 2026-07-01 but was replaced by Act 185 (signed 2026-05-15), effective 2027-07-01. No litigation reported.",
+      "enforcement": "Attorney General only, up to $10,000 per violation after a 45-day cure period. No private right of action.",
+      "exemptions": [],
+      "duties": [
+        {"id": "la-verify", "text": "Use the store's age and parental-consent signals; if your own data conflicts, the store signal controls unless you know your data is more accurate, in which case use your data or the lower age.", "when": "always"},
+        {"id": "la-no-sell", "text": "Do not sell age data.", "when": "always"},
+        {"id": "la-significant-change", "text": "Notify stores of significant changes and get parental consent for minors where the store requires it.", "when": "always"}
+      ],
+      "sources": [
+        {"url": "https://www.alstonprivacy.com/louisiana-delays-app-store-accountability-effective-date-to-july-2027/", "date": "2026-05-27"},
+        {"url": "https://www.legis.la.gov/Legis/BillInfo.aspx?i=248616", "date": "2025-06-30"}
+      ]
+    },
+    {
+      "id": "al-hb161",
+      "name": "Alabama HB 161 (Act 2026-59), App Store Accountability Act",
+      "state": "AL",
+      "model": "app_store",
+      "citation": "Act 2026-59 (Code of Alabama section not verified)",
+      "effective": "2027-01-01",
+      "status": "stayed",
+      "status_note": "Statutory effective date 2027-01-01, but in CCIA v. Marshall (M.D. Ala. 2:26-cv-00897) the court stayed the case on 2026-11-20 after the AG agreed not to enforce until his rules take effect (estimated no earlier than July 2027). Google says Alabama signals start after the AG's rules.",
+      "enforcement": "Attorney General only, for knowing or reckless violations, up to $7,500 per violation. Good-faith safe harbor for developers.",
+      "exemptions": [],
+      "duties": [
+        {"id": "al-verify", "text": "Verify age category and consent through the store at download, at purchase, at first launch, and on a significant change.", "when": "always"},
+        {"id": "al-lowest-category", "text": "Use the lowest age category when sources disagree. Do not prompt the user to re-verify more than once every 12 months; the cached platform call on each launch does not re-prompt (confirm with counsel).", "when": "always"},
+        {"id": "al-significant-change", "text": "Notify stores of significant changes (data, rating or monetization).", "when": "always"},
+        {"id": "al-no-share", "text": "Do not share age data.", "when": "always"}
+      ],
+      "sources": [
+        {"url": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/alabama-enacts-app-store-accountability-act-requiring-age-verification", "date": "2026-03-09"},
+        {"url": "https://aldailynews.com/judge-grants-stay-in-app-store-age-verification-lawsuit-as-marshall-seeks-public-input-on-developing-rules/", "date": "2026-12-05"}
+      ]
+    },
+    {
+      "id": "ca-ab1043",
+      "name": "California AB 1043, Digital Age Assurance Act (amended by AB 1856, 2026)",
+      "state": "CA",
+      "model": "os_signal",
+      "citation": "Cal. Civ. Code 1798.500 et seq.",
+      "effective": "2027-01-01",
+      "status": "upcoming",
+      "status_note": "Operative 2027-01-01; devices and apps that predate it must comply by 2027-07-01. AB 1856 (signed 2026-09-10) exempts open-source operating systems and app distributors and requires stores to pass the signal to developers. No litigation reported. Google says California signals are mandatory from January 2027.",
+      "enforcement": "Attorney General only: up to $2,500 per affected child for negligent violations and $7,500 for intentional ones. No developer safe harbor.",
+      "exemptions": [],
+      "duties": [
+        {"id": "ca-request-signal", "text": "Request the age-bracket signal (under 13, 13-15, 16-17, 18+) from the OS or store when the app is downloaded and when it is launched (1798.501).", "when": "always"},
+        {"id": "ca-primary-indicator", "text": "Treat the signal as the primary indicator of age unless you have clear and convincing internal information otherwise; receiving it counts as actual knowledge of age across all your platforms. Age a parent gives for a sub-account counts as clear and convincing information (AB 1856).", "when": "always"},
+        {"id": "ca-minimum-data", "text": "Request only the minimum data needed and do not share the signal for purposes outside the law.", "when": "always"}
+      ],
+      "sources": [
+        {"url": "https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/faq-digital-age-assurance-act-california-youth-safety-on-the-internet", "date": "2025-10-21"},
+        {"url": "https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/californias-2026-legislative-session-wraps-a-wave-of-privacy-and-ai-bills-reaches-the-governor-with-key-child-safety-and-ai-measures-signed-into-law", "date": "2026-10-05"},
+        {"url": "https://developer.android.com/distribute/age-appropriate-experiences/regional-protections", "date": "2026-12-15"}
+      ]
+    },
+    {
+      "id": "co-sb26-051",
+      "name": "Colorado SB26-051, age attestation on computing devices",
+      "state": "CO",
+      "model": "os_signal",
+      "citation": "C.R.S. 6-30-101 to -105",
+      "effective": "2028-07-01",
+      "status": "upcoming",
+      "status_note": "Signed 2026-06-03 (secondary sources). Operative 2028-07-01; existing devices and apps last updated on or after 2027-07-01 must request the signal before 2029-01-01.",
+      "enforcement": "Attorney General: $2,500 (negligent) or $7,500 (intentional) per minor.",
+      "exemptions": ["open_source", "no_personal_data"],
+      "duties": [
+        {"id": "co-request-signal", "text": "Request the OS age signal at first launch or at account creation.", "when": "always"},
+        {"id": "co-primary-indicator", "text": "Treat the signal as the primary indicator unless clear and convincing information says otherwise; use it only for legal compliance and do not share it.", "when": "always"}
+      ],
+      "sources": [
+        {"url": "https://www.statebillinfo.com/bills/bills/26/SB26_051_enr.PDF", "date": "2026-06-03"},
+        {"url": "https://ageverificationlaws.com/app-stores/", "date": "2026-11-19"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "ai-hiring-notice-kit",
+  "version": "1.0.0",
+  "description": "AI hiring compliance kit: checks your AI screening and ranking tools against Colorado SB 26-189 (from Jan 1 2027), California CCPA ADMT rules, Illinois HB 3773, NYC Local Law 144, Delaware and Maryland, then writes the notices, the 30-day Colorado rejection letters from an ATS export, a rights page and a request deadline tracker. Tested Python scripts; drafts for counsel, not legal advice.",
+  "author": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "homepage": "https://lorchlabs.com/skills/ai-hiring-notice-kit",
+  "repository": "https://github.com/LorchZachery/ai-hiring-notice-kit",
+  "license": "MIT",
+  "keywords": [
+    "colorado ai act",
+    "colorado sb 189",
+    "colorado sb 26-189",
+    "ai hiring law",
+    "ai hiring compliance",
+    "ai in hiring disclosure",
+    "adverse action notice",
+    "rejection letter",
+    "automated decision making",
+    "admt",
+    "ccpa admt",
+    "nyc local law 144",
+    "illinois hb 3773",
+    "ai video interview act",
+    "hr compliance"
+  ]
+}

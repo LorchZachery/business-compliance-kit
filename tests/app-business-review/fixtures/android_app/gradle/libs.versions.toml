@@ -1,0 +1,5 @@
+[versions]
+ads = "23.0.0"
+
+[libraries]
+play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "ads" }

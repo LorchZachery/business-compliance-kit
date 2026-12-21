@@ -1,0 +1,43 @@
+Badger Bakery LLC
+Transaction List by Vendor
+January 1 - December 31, 2026
+
+,Date,Transaction Type,Num,Posting,Memo/Description,Account,Split,Amount
+"Acme Cleaning Services Inc",,,,,,,,
+,03/03/2026,Check,1047,Yes,Quarterly deep clean,Business Checking (5678),Janitorial Expense,"5,000.00"
+Total for Acme Cleaning Services Inc,,,,,,,,"$5,000.00"
+Dave's Plumbing Co,,,,,,,,
+,04/10/2026,Check,1050,Yes,Drain repair,Business Checking (5678),Repairs & Maintenance,"2,400.00"
+,04/20/2026,Vendor Credit,,Yes,Overcharge credit,Accounts Payable (A/P),Repairs & Maintenance,-150.00
+Total for Dave's Plumbing Co,,,,,,,,"$2,250.00"
+Jenna Torres Design LLC,,,,,,,,
+,12/20/2025,Bill,INV-88,Yes,Holiday menu design,Accounts Payable (A/P),Contractors,"1,200.00"
+,01/15/2026,Bill Payment (Check),1043,Yes,,Business Checking (5678),Accounts Payable (A/P),"-1,200.00"
+Total for Jenna Torres Design LLC,,,,,,,,$0.00
+Lakeshore Properties LLC,,,,,,,,
+,01/01/2026,Expense,,Yes,Rent - Jan 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+,02/01/2026,Expense,,Yes,Rent - Feb 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+,03/01/2026,Expense,,Yes,Rent - Mar 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+,04/01/2026,Expense,,Yes,Rent - Apr 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+,05/01/2026,Expense,,Yes,Rent - May 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+,06/01/2026,Expense,,Yes,Rent - Jun 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+,07/01/2026,Expense,,Yes,,Business Checking (5678),Rent or Lease,"1,800.00"
+,08/01/2026,Expense,,Yes,Rent - Aug 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+,09/01/2026,Expense,,Yes,Rent - Sep 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+,10/01/2026,Expense,,Yes,Rent - Oct 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+,11/01/2026,Expense,,Yes,Rent - Nov 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+,12/01/2026,Expense,,Yes,Rent - Dec 2026,Business Checking (5678),Rent or Lease,"1,800.00"
+Total for Lakeshore Properties LLC,,,,,,,,"$21,600.00"
+Priya Patel,,,,,,,,
+,05/05/2026,Expense,,Yes,Website copy,Chase Ink Business Card (1234),Contractors,"2,500.00"
+,06/12/2026,Bill,P-7,Yes,Newsletter,Accounts Payable (A/P),Contractors,800.00
+,06/20/2026,Bill Payment (Credit Card),,Yes,,Chase Ink Business Card (1234),Accounts Payable (A/P),-800.00
+Total for Priya Patel,,,,,,,,"$2,500.00"
+"Smith & Associates Law, PC",,,,,,,,
+,04/01/2026,Check,1049,Yes,,Business Checking (5678),Legal & Professional Fees,"3,500.00"
+"Total for Smith & Associates Law, PC",,,,,,,,"$3,500.00"
+TOTAL,,,,,,,,"$34,850.00"
+
+
+
+Accrual Basis Monday, January 4, 2027 09:12 AM GMT-06:00

@@ -1,0 +1,19 @@
+{
+  "name": "trailmeet",
+  "version": "1.0.0",
+  "dependencies": {
+    "expo": "~52.0.0",
+    "react-native": "0.76.5",
+    "@react-native-firebase/analytics": "^21.0.0",
+    "react-native-purchases": "^8.0.0",
+    "@sentry/react-native": "^6.0.0",
+    "@supabase/supabase-js": "^2.45.0",
+    "expo-location": "~18.0.0",
+    "expo-image-picker": "~16.0.0",
+    "some-gpl-lib": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "agpl-dev-tool": "^2.0.0"
+  }
+}

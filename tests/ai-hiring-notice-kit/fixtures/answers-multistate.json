@@ -1,0 +1,23 @@
+{
+  "employer": {
+    "name": "Northwind Logistics",
+    "rights_url": "https://northwind.example/ai-rights",
+    "contact_email": "ai-requests@northwind.example",
+    "phone": "1-800-555-0100",
+    "mailing_address": "500 W Madison St, Chicago, IL 60661",
+    "hires_in": ["CO", "CA", "IL", "NYC", "DE", "MD"],
+    "ccpa_business": true
+  },
+  "tools": [
+    {"name": "TalentRank", "vendor": "RankCo", "used_for": ["hiring", "promotion"], "outputs": ["rank", "recommend"],
+     "human_review": "glance", "data_used": ["resume", "assessment results"], "bias_audit_date": "2025-11-01",
+     "only_assesses_ability_to_do_job": true},
+    {"name": "InterviewIQ", "vendor": "VidAssess", "used_for": ["hiring"], "outputs": ["video_analysis", "score"],
+     "video_interview_analysis": true, "facial_recognition": true, "human_review": "independent",
+     "reviewer_can_override": true, "data_used": ["recorded video interview"]},
+    {"name": "BackgroundPlus", "vendor": "ScreenRight", "used_for": ["hiring"], "outputs": ["classify"],
+     "vendor_report_outside_fcra": true, "human_review": "glance", "data_used": ["public web data"]},
+    {"name": "Shift Planner", "vendor": "RotaSoft", "used_for": ["work_assignment"], "outputs": ["schedule"],
+     "human_review": "independent"}
+  ]
+}

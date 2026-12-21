@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "TrailMeet",
+    "slug": "trailmeet",
+    "ios": {
+      "bundleIdentifier": "app.trailmeet",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Camera access",
+        "NSLocationWhenInUseUsageDescription": "We use your location to show trail meetups near you on the map."
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyCollectedDataTypes": [
+          {"NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeEmailAddress",
+           "NSPrivacyCollectedDataTypeLinked": true, "NSPrivacyCollectedDataTypeTracking": false,
+           "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]}
+        ],
+        "NSPrivacyAccessedAPITypes": [
+          {"NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+           "NSPrivacyAccessedAPITypeReasons": ["CA92.1"]}
+        ]
+      }
+    },
+    "android": {
+      "package": "app.trailmeet",
+      "permissions": ["ACCESS_FINE_LOCATION", "READ_CONTACTS", "android.permission.CAMERA"]
+    },
+    "plugins": [
+      ["expo-image-picker", {"photosPermission": "Allow $(PRODUCT_NAME) to access your photos"}]
+    ]
+  }
+}

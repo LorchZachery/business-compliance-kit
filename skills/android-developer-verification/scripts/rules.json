@@ -1,0 +1,86 @@
+{
+  "last_verified": "2026-12-17",
+  "note": "Mirrors references/rules-and-timeline.md. Update both together. Dates are what Google published; per-country 2027 dates were not published as of last_verified.",
+  "min_android_api": 26,
+  "participating_stores": [
+    "Google Play",
+    "Samsung Galaxy Store",
+    "HONOR App Market",
+    "OPPO App Market (OPlus)",
+    "Transsion Palm Store",
+    "vivo V-Appstore",
+    "Xiaomi GetApps"
+  ],
+  "phases": [
+    {
+      "id": "regional-2026",
+      "start": "2026-09-30",
+      "countries": ["BR", "ID", "SG", "TH"],
+      "scope": "Installs and updates from the seven participating stores on certified devices running Android 8 (API 26) or higher. Sideloads and other stores were not enforced in this phase. Outside Google Play, enforcement covered phones and tablets only.",
+      "status": "verified",
+      "sources": [
+        "https://developer.android.com/developer-verification",
+        "https://developer.android.com/developer-verification/guides",
+        "https://developer.android.com/developer-verification/guides/faq"
+      ]
+    },
+    {
+      "id": "global-stores-2027",
+      "start": "2027-01-01",
+      "start_precision": "month",
+      "countries": "ALL",
+      "scope": "Global rollout begins in January 2027 with the seven participating stores, then expands gradually to all countries over several months. Google has not published per-country dates.",
+      "status": "verified (month only)",
+      "sources": [
+        "https://developer.android.com/blog/posts/android-developer-verification-2027",
+        "https://developer.android.com/developer-verification/guides/distributor-resources"
+      ]
+    },
+    {
+      "id": "all-sources-2027",
+      "start": "2027-03-01",
+      "start_precision": "target",
+      "countries": "ALL",
+      "scope": "Google's app-distributor guide says protections will be in effect for other stores by March 2027 and uses 2027-03-01 as the target readiness date in its sample developer emails. Coverage of all installation sources (sideloads included) is described as gradual by country.",
+      "status": "verified (target date from Google's distributor guide; per-country timing unpublished)",
+      "sources": [
+        "https://developer.android.com/developer-verification/guides/distributor-resources"
+      ]
+    }
+  ],
+  "accounts": {
+    "play_console": {
+      "who": "Developers on Google Play (also for their apps outside Play).",
+      "fee": "Existing Play registration ($25, per Google's ADC fee FAQ). No new fee for verification.",
+      "identity": "Existing Play identity verification counts.",
+      "status": "verified"
+    },
+    "adc_full_individual": {
+      "who": "Individuals distributing only outside Google Play, any number of installs.",
+      "fee": "$25",
+      "identity": "Government photo ID, proof of address, email and phone verified by one-time password.",
+      "status": "verified (whether the $25 is one-time is unverified)"
+    },
+    "adc_full_organization": {
+      "who": "Organizations distributing only outside Google Play.",
+      "fee": "$25",
+      "identity": "D-U-N-S number, website verified in Google Search Console, official organization documents, email and phone.",
+      "status": "verified (whether the $25 is one-time is unverified)"
+    },
+    "adc_limited": {
+      "who": "Students, hobbyists, learners. No commercial intent.",
+      "fee": "Free",
+      "device_limit": 50,
+      "identity": "Google Account with 2-Step Verification, a Google payments profile (legal name and address) and a contact email. No government ID.",
+      "notes": "Users accept an invitation (QR code or link) on each device. Limit was 20 devices at launch in August 2026, raised to 50 (announced 2026-11-19). Limited accounts can be upgraded to full, not the reverse.",
+      "status": "verified"
+    }
+  },
+  "exemptions": [
+    {"what": "ADB installs", "status": "verified", "source": "https://developer.android.com/developer-verification/guides/faq"},
+    {"what": "Advanced flow: one-time setup on the device (developer options, anti-coaching check, restart, 24-hour wait, biometric or PIN), then unregistered apps can be installed for 7 days or indefinitely with a warning", "status": "verified", "source": "https://developer.android.com/developer-verification/guides/faq"},
+    {"what": "Private apps from an organization's managed store on managed devices", "status": "verified (Google FAQ); details on Google's enterprise help page were not fetched", "source": "https://developer.android.com/developer-verification/guides/faq"},
+    {"what": "Devices physically located in comprehensively sanctioned countries (checks do not run)", "status": "verified; Google gives no country list", "source": "https://developer.android.com/developer-verification/guides/faq"},
+    {"what": "Uncertified Android devices (the rules apply to certified devices)", "status": "verified", "source": "https://developer.android.com/developer-verification/guides"}
+  ]
+}

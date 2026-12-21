@@ -1,0 +1,32 @@
+{
+  "name": "android-developer-verification",
+  "version": "1.0.3",
+  "description": "Android developer verification for app developers: finds every package name your repo ships, reads SHA-256 signing certificate fingerprints from APK and AAB files, picks Play Console or the Android Developer Console (full or limited distribution), and builds a per-package registration checklist with the 2026-2027 rollout status by country. Covers sideloading, the advanced flow, Play App Signing and F-Droid. Never prints keystore passwords. Not legal advice.",
+  "author": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "homepage": "https://github.com/LorchZachery/android-developer-verification",
+  "repository": "https://github.com/LorchZachery/android-developer-verification",
+  "license": "MIT",
+  "keywords": [
+    "android developer verification",
+    "android developer verification 2026",
+    "android developer verification rollout",
+    "android developer verification sideloading",
+    "android developer console",
+    "android developer console limited distribution",
+    "android developer console vs play console",
+    "android developer verification register package name",
+    "package name registration",
+    "signing certificate fingerprint",
+    "sha-256 fingerprint",
+    "play app signing",
+    "advanced flow",
+    "sideloading",
+    "f-droid",
+    "apk",
+    "aab",
+    "Android"
+  ]
+}

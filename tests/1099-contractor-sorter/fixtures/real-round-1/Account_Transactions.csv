@@ -1,0 +1,14 @@
+Account Transactions
+Badger Bakery LLC
+For the period 1 January 2026 to 31 December 2026
+
+Date,Source,Contact,Description,Reference,Debit,Credit,Running Balance,Gross,Tax
+Business Checking
+Opening Balance,,,,,,,"25,000.00",,
+15 Jan 2026,Payable Payment,Jenna Torres,Payment: Jenna Torres,INV-0012,,"1,200.00","23,800.00","1,200.00",0.00
+02 Feb 2026,Spend Money,Marcus Lee,Web development,,,"2,500.00","21,300.00","2,500.00",0.00
+10 Mar 2026,Receive Money,Corner Cafe,Wholesale order,,"3,000.00",,"24,300.00","3,000.00",0.00
+01 Apr 2026,Spend Money,Lakeshore Properties LLC,April rent,,,"1,800.00","22,500.00","1,800.00",0.00
+15 Apr 2026,Bank Transfer,,Transfer to Savings,,,"5,000.00","17,500.00","5,000.00",0.00
+Total Business Checking,,,,,"3,000.00","10,500.00",,,
+Closing Balance,,,,,,,"17,500.00",,

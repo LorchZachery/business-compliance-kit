@@ -1,0 +1,28 @@
+{
+  "name": "1099-contractor-sorter",
+  "version": "1.0.0",
+  "description": "Who needs a 1099? Sort a year of QuickBooks, Xero, bank, PayPal or Venmo exports by payee, apply the new $2,000 threshold for 2026 payments (was $600), leave out card and payment-app payments (1099-K), flag corporations and missing W-9s, check states that keep $600 like Wisconsin and Mississippi, and get a filing worksheet and due dates (1099-NEC due Feb 1 2027). Not tax advice.",
+  "author": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "homepage": "https://github.com/LorchZachery/1099-contractor-sorter",
+  "repository": "https://github.com/LorchZachery/1099-contractor-sorter",
+  "license": "MIT",
+  "keywords": [
+    "1099",
+    "1099-nec",
+    "1099-misc",
+    "1099 for contractors",
+    "1099 threshold 2026",
+    "who needs a 1099",
+    "1099 deadline",
+    "$2000 1099 rule",
+    "w-9",
+    "iris",
+    "quickbooks",
+    "contractors",
+    "small business",
+    "tax"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "app-business-review",
+  "version": "1.0.3",
+  "description": "Pre-launch business review of your iOS, Android or web app: legal and privacy review, App Store and Google Play rejection risks, privacy label and Play Data safety answers drafted from your code, LLC and developer-account setup, and hosting cost per user. One ranked report with file:line evidence. Not legal advice.",
+  "author": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "homepage": "https://github.com/LorchZachery/app-business-review",
+  "repository": "https://github.com/LorchZachery/app-business-review",
+  "license": "MIT",
+  "keywords": [
+    "legal review for my app",
+    "is my app ready to launch",
+    "app launch checklist",
+    "mobile app launch checklist",
+    "ios app launch checklist",
+    "app release checklist",
+    "app store rejection reasons",
+    "why was my app rejected",
+    "app store review guidelines 5.1.1",
+    "app store privacy label",
+    "privacy nutrition labels",
+    "privacy manifest ios",
+    "privacyinfo.xcprivacy",
+    "google play data safety form",
+    "privacy policy for app",
+    "do i need an llc for my app",
+    "d-u-n-s number apple developer",
+    "google play 12 testers 14 days",
+    "how much does it cost to host an app",
+    "open source license audit",
+    "gdpr",
+    "ccpa",
+    "coppa"
+  ]
+}

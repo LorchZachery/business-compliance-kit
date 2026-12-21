@@ -1,0 +1,36 @@
+{
+  "app": "Example: Expo + Supabase social app with an AI feature",
+  "priced_on": "EXAMPLE PRICES - replace every unit_price with today's price and keep the source URL",
+  "user_tiers": [100, 10000, 1000000],
+  "target_gross_margin": 0.75,
+  "store_fee": 0.15,
+  "paying_ratio": 0.05,
+  "assumptions": [
+    "Monthly active users; 20% open the app on a given day",
+    "Each user makes 20 AI calls/month of ~3,000 input and ~500 output tokens",
+    "Each user uploads ~50 MB of photos/month and downloads ~250 MB",
+    "30% of users sign in with a fresh SMS code each month"
+  ],
+  "services": [
+    {"name": "Apple Developer Program", "fixed": 8.25,
+     "source": "https://developer.apple.com/programs/ ($99/year)"},
+    {"name": "Supabase plan + compute", "fixed": [[0, 25], [100000, 135], [500000, 599]],
+     "evidence": "supabase/config.toml", "source": "https://supabase.com/pricing"},
+    {"name": "Supabase Auth MAU", "unit": "MAU", "unit_price": 0.00325, "per_user": 1, "free_units": 100000,
+     "evidence": "src/lib/supabase.ts", "source": "https://supabase.com/pricing"},
+    {"name": "Supabase egress", "unit": "GB", "unit_price": 0.09, "per_user": 0.25, "free_units": 250,
+     "evidence": "src/components/Feed.tsx (full-size images, no resizing)", "source": "https://supabase.com/pricing"},
+    {"name": "Supabase storage", "unit": "GB", "unit_price": 0.021, "per_user": 0.05, "free_units": 100,
+     "evidence": "src/lib/upload.ts", "source": "https://supabase.com/pricing"},
+    {"name": "LLM input tokens", "unit": "1M tokens", "unit_price": 0.40, "per_user": 0.06,
+     "evidence": "server/ai.py (2.5k-token system prompt on every call)", "source": "model provider pricing page"},
+    {"name": "LLM output tokens", "unit": "1M tokens", "unit_price": 1.60, "per_user": 0.01,
+     "evidence": "server/ai.py", "source": "model provider pricing page"},
+    {"name": "SMS one-time codes", "unit": "verification", "unit_price": 0.05, "per_user": 0.3,
+     "evidence": "src/screens/Login.tsx (signInWithOtp)", "source": "https://www.twilio.com/en-us/verify/pricing"},
+    {"name": "Error monitoring", "fixed": [[0, 0], [5000, 26]],
+     "evidence": "package.json (@sentry/react-native)", "source": "https://sentry.io/pricing/"},
+    {"name": "Build service", "fixed": [[0, 0], [1000, 19]],
+     "evidence": "eas.json", "source": "https://expo.dev/pricing"}
+  ]
+}

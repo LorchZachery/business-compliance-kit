@@ -1,0 +1,19 @@
+{
+  "name": "app-store-age-verification",
+  "owner": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "metadata": {
+    "description": "App store age verification skill for developers: Texas SB 2420, California AB 1043, Declared Age Range and Play Age Signals.",
+    "version": "1.0.2"
+  },
+  "plugins": [
+    {
+      "name": "app-store-age-verification",
+      "source": "./",
+      "description": "Comply with US app store age verification laws and implement Apple Declared Age Range and Google Play Age Signals. Not legal advice.",
+      "category": "compliance"
+    }
+  ]
+}

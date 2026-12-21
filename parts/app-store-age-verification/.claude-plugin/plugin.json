@@ -1,0 +1,35 @@
+{
+  "name": "app-store-age-verification",
+  "version": "1.0.2",
+  "description": "App store age verification for developers: comply with Texas SB 2420, Utah, Louisiana and Alabama App Store Accountability Acts and California AB 1043, and implement Apple's Declared Age Range and Google's Play Age Signals APIs. Scans your repo, checks current law status, writes iOS, Android, React Native and Flutter code, and gives a test plan. Not legal advice.",
+  "author": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "homepage": "https://github.com/LorchZachery/app-store-age-verification",
+  "repository": "https://github.com/LorchZachery/app-store-age-verification",
+  "license": "MIT",
+  "keywords": [
+    "age verification for apps",
+    "app store age verification law",
+    "texas app store age verification law",
+    "sb 2420",
+    "app store accountability act",
+    "ab 1043",
+    "digital age assurance act",
+    "utah app store age verification law",
+    "louisiana app store age verification law",
+    "alabama app store age verification law",
+    "declared age range api",
+    "play age signals api",
+    "play age signals api react native",
+    "play age signals api flutter",
+    "age verification for dating apps",
+    "age gate",
+    "PermissionKit",
+    "parental consent",
+    "COPPA",
+    "iOS",
+    "Android"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "ai-hiring-notice-kit",
+  "owner": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "metadata": {
+    "description": "AI hiring notice kit: Colorado SB 26-189, California ADMT, Illinois, NYC Local Law 144 notices and 30-day rejection letters for employers that use AI screening tools."
+  },
+  "plugins": [
+    {
+      "name": "ai-hiring-notice-kit",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Check AI hiring tools against the 2027 state rules and write the notices, Colorado adverse outcome disclosures from an ATS export, a rights page and a deadline tracker. Drafts for counsel, not legal advice."
+    }
+  ]
+}

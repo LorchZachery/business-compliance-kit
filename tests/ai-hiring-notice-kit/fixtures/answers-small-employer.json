@@ -1,0 +1,44 @@
+{
+  "employer": {
+    "name": "Front Range Dental Group",
+    "website": "https://frontrangedental.example",
+    "careers_url": "https://frontrangedental.example/careers",
+    "rights_url": "https://frontrangedental.example/ai-rights",
+    "contact_email": "hr@frontrangedental.example",
+    "mailing_address": "123 Pearl St, Boulder, CO 80302",
+    "hires_in": ["Colorado", "California"],
+    "ccpa_business": false,
+    "languages": ["English", "Spanish"]
+  },
+  "tools": [
+    {
+      "name": "Match Score",
+      "vendor": "HireFlow ATS",
+      "version": "4.2",
+      "used_for": ["hiring"],
+      "stage": "resume screening before the phone screen",
+      "outputs": ["score", "rank"],
+      "human_review": "glance",
+      "reviewer_can_override": true,
+      "data_used": ["resume", "application answers", "years of experience"],
+      "data_sources": ["the applicant", "LinkedIn profile import"]
+    },
+    {
+      "name": "Knockout questions",
+      "vendor": "HireFlow ATS",
+      "used_for": "hiring",
+      "outputs": "auto-reject",
+      "knockout_rules": ["No active Colorado dental hygienist license", "Not available weekends"],
+      "human_review": "none",
+      "data_used": ["application answers"]
+    },
+    {
+      "name": "ChatGPT",
+      "vendor": "OpenAI",
+      "used_for": ["hiring"],
+      "stage": "writing job descriptions and interview questions",
+      "outputs": ["draft"],
+      "human_review": "independent"
+    }
+  ]
+}

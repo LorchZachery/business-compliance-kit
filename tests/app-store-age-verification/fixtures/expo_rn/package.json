@@ -1,0 +1,8 @@
+{
+  "name": "expo-fixture",
+  "dependencies": {
+    "expo": "~55.0.0",
+    "expo-age-range": "~58.0.3",
+    "react-native": "0.83.0"
+  }
+}
