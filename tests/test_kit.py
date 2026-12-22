@@ -10,7 +10,7 @@ FOOTER = ("<sub>Made by Lorch Labs LLC · [lorchlabs.com](https://lorchlabs.com)
           "[admin@lorchlabs.com](mailto:admin@lorchlabs.com)</sub>")
 
 # Skills with no lorchlabs.com page. Take a name out when its page goes live, and add the link to the README.
-NO_PAGE_YET = {"california-saas-tax-checker", "debt-collector-call-checker"}
+NO_PAGE_YET = set()
 
 
 def read(*p):

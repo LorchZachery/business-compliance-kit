@@ -1,5 +1,7 @@
 # California SaaS Tax Checker: SB 122 Sales Tax on Software from January 1, 2027
 
+**[Guide and FAQ on lorchlabs.com](https://lorchlabs.com/skills/california-saas-tax-checker)**
+
 California SaaS Tax Checker is a free agent skill for Claude, ChatGPT, Codex and other AI agents. It tells you whether what you sell is taxed under California's new sales tax on software, who has to collect it, and what your own sales export says you'd owe.
 
 > **Not tax advice.** The rules are as read on the date in [rules.md](skills/california-saas-tax-checker/references/rules.md). The state's regulations are emergency rules and can change.

@@ -1,5 +1,7 @@
 # Debt Collector Call Checker: NYC SHIELD Rule and Federal Call Limits
 
+**[Guide and FAQ on lorchlabs.com](https://lorchlabs.com/skills/debt-collector-call-checker)**
+
 Debt Collector Call Checker is a free agent skill for Claude, ChatGPT, Codex and other AI agents. It checks a log of calls, voicemails, texts and emails from a debt collector against New York City's new contact limits and the federal ones, and drafts a complaint if they were broken. Businesses that collect can check their own logs with it.
 
 > **Not legal advice.** The rules are as read on the date in [rules.md](skills/debt-collector-call-checker/references/rules.md).

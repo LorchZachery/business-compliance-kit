@@ -26,8 +26,8 @@ Your agent picks the right skill from your question. You can also install just o
 | [App Store Age Verification](#app-store-age-verification-laws) | App developers | Texas SB 2420, Utah, Louisiana, Alabama, California AB 1043 | [lorchlabs.com/skills/app-store-age-verification](https://lorchlabs.com/skills/app-store-age-verification) |
 | [Android Developer Verification](#android-developer-verification) | Android developers | Google's developer verification rollout, 2026-2027 | [lorchlabs.com/skills/android-developer-verification](https://lorchlabs.com/skills/android-developer-verification) |
 | [App Business Review](#is-my-app-ready-to-launch) | Anyone shipping an app | Privacy law, App Store and Google Play review rules | [lorchlabs.com/skills/app-business-review](https://lorchlabs.com/skills/app-business-review) |
-| [California SaaS Tax Checker](#california-tax-on-saas-and-apps) | Anyone selling software | California SB 122 sales tax on digital products (from Jan 1 2027) | [skill](skills/california-saas-tax-checker/SKILL.md) |
-| [Debt Collector Call Checker](#debt-collector-contact-limits) | People contacted by collectors, and businesses that collect | NYC SHIELD Rule (from Jan 1 2027), federal Regulation F call limits | [skill](skills/debt-collector-call-checker/SKILL.md) |
+| [California SaaS Tax Checker](#california-tax-on-saas-and-apps) | Anyone selling software | California SB 122 sales tax on digital products (from Jan 1 2027) | [lorchlabs.com/skills/california-saas-tax-checker](https://lorchlabs.com/skills/california-saas-tax-checker) |
+| [Debt Collector Call Checker](#debt-collector-contact-limits) | People contacted by collectors, and businesses that collect | NYC SHIELD Rule (from Jan 1 2027), federal Regulation F call limits | [lorchlabs.com/skills/debt-collector-call-checker](https://lorchlabs.com/skills/debt-collector-call-checker) |
 
 ## Who needs a 1099 for 2026?
 
@@ -55,11 +55,11 @@ Google requires apps installed on certified Android devices to come from a verif
 
 ## California tax on SaaS and apps
 
-From **January 1, 2027**, California taxes prewritten software that is downloaded or used online. **California SaaS Tax Checker** says whether what you sell is taxed, whether the app store or you collect it, and reads your Stripe, Paddle, Gumroad or Google Play export to find California customers, track the $500,000 line for out-of-state sellers and estimate the tax. [Skill](skills/california-saas-tax-checker/SKILL.md)
+From **January 1, 2027**, California taxes prewritten software that is downloaded or used online. **California SaaS Tax Checker** says whether what you sell is taxed, whether the app store or you collect it, and reads your Stripe, Paddle, Gumroad or Google Play export to find California customers, track the $500,000 line for out-of-state sellers and estimate the tax. [Full guide](https://lorchlabs.com/skills/california-saas-tax-checker) · [skill](skills/california-saas-tax-checker/SKILL.md)
 
 ## Debt collector contact limits
 
-From **January 1, 2027**, New York City limits collectors to **three contacts per account in seven days**, on all channels together. **Debt Collector Call Checker** checks a contact log against that rule and the federal call limits, and drafts a complaint or a stop letter. A business can use it on its own log to see when it may contact an account again. [Skill](skills/debt-collector-call-checker/SKILL.md)
+From **January 1, 2027**, New York City limits collectors to **three contacts per account in seven days**, on all channels together. **Debt Collector Call Checker** checks a contact log against that rule and the federal call limits, and drafts a complaint or a stop letter. A business can use it on its own log to see when it may contact an account again. [Full guide](https://lorchlabs.com/skills/debt-collector-call-checker) · [skill](skills/debt-collector-call-checker/SKILL.md)
 
 ## Remote MCP server
 
