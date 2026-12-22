@@ -83,6 +83,8 @@ class CityRule(unittest.TestCase):
 
     def test_accounts_are_separate(self):
         log = [contact("2027-02-0%d 10:00" % d) for d in (1, 2, 3, 4)]
+        for c in log:
+            c["account"] = "A"
         log[3]["account"] = "B"
         self.assertEqual([len(r["findings"]) for r in L.analyze(log)], [0, 0])
 
@@ -253,6 +255,65 @@ class RealExports(unittest.TestCase):
 
     def test_exactly_eight(self):
         self.assertEqual(rules([contact("2027-02-01 08:00")]), [("check", "contact at exactly 8 a.m.")])
+
+
+class ReviewRound1(unittest.TestCase):
+    """Bugs a code review found on 2026-12-22, one test each."""
+
+    def test_stop_without_account_covers_every_account(self):
+        call = dict(contact("2027-02-10 10:00"), account="77")
+        log = [contact("2027-02-01 10:00", "email", "me", "stop"), call]
+        r = L.analyze(log, as_of=dt.date(2027, 2, 11))
+        self.assertEqual([x["account"] for x in r], ["77"])
+        self.assertEqual([f["rule"] for f in r[0]["findings"]], ["contact after you told them to stop"])
+        self.assertTrue(r[0]["next_call"].startswith("none"))
+        self.assertIn("after my stop request", draft_complaint.build(log, "X", True, account="77")["complaint"])
+
+    def test_named_and_blank_accounts_are_pointed_out(self):
+        log = [contact("2027-02-01 10:00"), dict(contact("2027-02-02 10:00"), account="77")]
+        self.assertIn("contacts with no account number", [f["rule"] for r in L.analyze(log) for f in r["findings"]])
+
+    def test_importing_twice_adds_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            args = ["import", os.path.join(FX, "android-calls.csv"), "--collector", "X", "--number", "8005550100", "--log", os.path.join(d, "l.csv")]
+            run(contact_log, *args)
+            self.assertIn("Added 0 calls", run(contact_log, *args)[1])
+            self.assertEqual(len(L.load_log(args[-1])[0]), 5)
+
+    def test_negative_words_are_not_conversations(self):
+        for w in ("No Contact", "Not Contacted", "Unable to contact"):
+            self.assertEqual(L.result_of(w), "no-answer", w)
+        for w in ("Do Not Contact", "Wrong party contact"):
+            self.assertIsNone(L.result_of(w), w)
+        self.assertEqual(L.result_of("Right Party Contact"), "talked")
+
+    def test_stop_outside_new_york_is_checked_under_federal_law(self):
+        log = [contact("2027-02-01 10:00", "email", "me", "stop"), contact("2027-02-10 10:00")]
+        self.assertEqual(rules(log, nyc=False), [("check", "contact after you told them to stop (federal)")])
+
+    def test_letter_leaves_out_federal_law_for_an_original_creditor(self):
+        log = [contact("2027-02-01 10:00")]
+        for letter in ("limit", "stop"):
+            text = draft_complaint.build(log, "X", True, original=True, letter=letter)["letter"]
+            self.assertIn("6 RCNY", text)
+            self.assertNotRegex(text, "CFR|U.S.C")
+
+    def test_contact_right_after_a_stop_is_only_a_check(self):
+        log = [contact("2027-02-01 10:00", "email", "me", "stop"), contact("2027-02-02 10:00"), contact("2027-02-03 10:00")]
+        self.assertEqual([x for x in rules(log) if "stop" in x[1]],
+                         [("possible violation", "contact after you told them to stop"), ("check", "contact after you told them to stop")])
+
+    def test_blocked_calls_are_only_a_check(self):
+        self.assertEqual(rules([contact("2027-02-01 07:00", result="blocked")]), [("check", "contact outside 8 a.m. to 9 p.m.")])
+        log = [contact("2027-02-01 10:00", "email", "me", "stop"), contact("2027-02-10 10:00", result="not-connected")]
+        self.assertEqual(rules(log), [("check", "contact after you told them to stop")])
+
+    def test_add_without_a_time_uses_eastern(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "l.csv")
+            run(contact_log, "add", "--collector", "X", "--channel", "call", "--log", p)
+            now = L.eastern(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None))
+            self.assertLess(abs((now - L.load_log(p)[0][0]["time"]).total_seconds()), 130)
 
 
 class Package(unittest.TestCase):

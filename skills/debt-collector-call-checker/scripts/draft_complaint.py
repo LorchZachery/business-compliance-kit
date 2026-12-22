@@ -25,9 +25,14 @@ def first_person(text):
 
 
 def build(log, collector, nyc, original=False, letter="limit", name=None, account=None):
-    mine = [c for c in log if L.same_name(c["collector"]) == L.same_name(collector) and (not account or c["account"].lower() == account.lower())]
+    theirs = [c for c in log if L.same_name(c["collector"]) == L.same_name(collector)]
+    # a stop request with no account number covers every account
+    mine = [c for c in theirs if not account or c["account"].lower() == account.lower()
+            or (not c["account"] and c["from"] == "me" and c["result"] in ("stop", "stop-channel"))]
+    if not any(c["from"] == "them" for c in mine):
+        mine = []
     if not mine:
-        raise ValueError("no contacts from %r in the log. Collectors there: %s" % (collector, ", ".join(sorted({c["collector"] for c in log}))))
+        raise ValueError("no contacts from %r in the log for that account. Collectors there: %s" % (collector, ", ".join(sorted({c["collector"] for c in log}))))
     results = L.analyze(mine, nyc, original)
     found = [f for r in results for f in r["findings"] if f["severity"] == "possible violation"]
     acct = account or ", ".join(sorted({c["account"] for c in mine if c["account"]})) or "[account or reference number]"
@@ -41,10 +46,11 @@ def build(log, collector, nyc, original=False, letter="limit", name=None, accoun
         body += ["", "What went over the limits:"] + ["- %s (%s): %s" % (f["times"][0], f["law"], first_person(f["text"])) for f in found]
     body += ["", "Every contact I logged:"] + lines + ["", "I have [call log screenshots, voicemails, texts, emails] to back this up.",
                                                         "I would like [what you want, such as: the contacts to stop]."]
-    ask = {"limit": "Please keep all contact about this account within the limits in " +
-                    ("6 RCNY 5-77(b) and 12 CFR 1006.14(b)." if nyc else "12 CFR 1006.14(b)."),
-           "stop": "Stop contacting me about this debt" + (", under 6 RCNY 5-77(b)(4) and 15 U.S.C. 1692c(c)." if nyc else
-                                                            ", under 15 U.S.C. 1692c(c).")}[letter]
+    rules = " and ".join((["6 RCNY 5-77(b)"] if nyc else []) + ([] if original else ["12 CFR 1006.14(b)"]))
+    stops = " and ".join((["6 RCNY 5-77(b)(4)"] if nyc else []) + ([] if original else ["15 U.S.C. 1692c(c)"]))
+    ask = {"limit": "Please keep all contact about this account within the limits in %s." % rules if rules else
+                    "Please contact me less often about this account.",
+           "stop": "Stop contacting me about this debt%s." % (", under " + stops if stops else "")}[letter]
     note = ["[Date]", "", "To: %s, [address]" % mine[0]["collector"], "Re: %s" % acct, "", ask, "",
             "My log shows %d contacts from you between %s and %s." % (sum(c["from"] == "them" for c in mine), L.stamp(mine[0]), L.stamp(mine[-1])),
             "This letter is not an agreement that I owe this debt.", "", name or "[Your name and mailing address]"]

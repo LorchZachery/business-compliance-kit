@@ -30,12 +30,12 @@
     "commit": "ca1f4de"
   },
   "california-saas-tax-checker": {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "source": "business-compliance-kit",
     "commit": "kit"
   },
   "debt-collector-call-checker": {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "source": "business-compliance-kit",
     "commit": "kit"
   }

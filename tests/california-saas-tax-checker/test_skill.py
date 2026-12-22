@@ -171,10 +171,13 @@ class RealExports(unittest.TestCase):
 
     def test_gumroad_with_refunds(self):
         r = self.go("gumroad.csv", products={"saas pro": "saas", "ebook": "ebook"}, kind=None)
-        self.assertEqual((self.total(r), self.total(r, "not_taxed")), (89.0, 15.0))
+        self.assertEqual((self.total(r, "marketplace"), self.total(r, "not_taxed")), (89.0, 15.0))
+        self.assertEqual((r["duty"]["who"], r["estimated_tax"]), ("the merchant of record, normally", {}))
+        self.assertIn("looks like a Gumroad export", " ".join(r["notes"]))
+        self.assertEqual(self.total(self.go("gumroad.csv", products={"ebook": "ebook"}, sold_through="direct")), 89.0)
 
     def test_google_play_sales_without_the_tax(self):
-        self.assertEqual(self.total(self.go("play_sales.csv")), 17.0)
+        self.assertEqual(self.total(self.go("play_sales.csv"), "marketplace"), 17.0)
 
     def test_google_play_earnings_only_store_sales(self):
         r = self.go("play_earnings.csv", sold_through="Google Play")
@@ -202,6 +205,51 @@ class RealExports(unittest.TestCase):
 
     def test_apple_pay_is_not_a_store(self):
         self.assertEqual(C.channel("Apple Pay"), "direct")
+
+
+class ReviewRound1(unittest.TestCase):
+    """Bugs a code review found on 2026-12-22, one test each."""
+    write = Sales.write
+
+    def direct(self, text, year="2027", **kw):
+        r, _ = check_sales.analyze([self.write(text)], **dict({"kind": "saas", "seller_in_ca": True}, **kw))
+        return r["years"][year]["direct_taxable"], r
+
+    def test_refunded_status_without_a_refund_column(self):
+        amount, r = self.direct("date,amount,state,status\n2027-01-05,100,CA,Refunded\n2027-01-06,50,CA,Partially refunded\n")
+        self.assertEqual(amount, 50)
+        self.assertIn("1 partly refunded", " ".join(r["notes"]))
+
+    def test_out_never_overwrites_an_input(self):
+        p = self.write("date,amount,state\n2027-01-05,100,CA\n")
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            check_sales.main([p, "--out", p])
+        with open(p) as fh:
+            self.assertIn("2027-01-05,100,CA", fh.read())
+
+    def test_marketing_source_is_not_a_store(self):
+        self.assertEqual(self.direct("date,amount,state,source\n2027-01-05,100,CA,google\n")[0], 100)
+        self.assertEqual(C.channel("Google Ads"), "unknown")
+        self.assertEqual(C.channel("Google"), "marketplace")
+
+    def test_paid_price_beats_unit_price(self):
+        self.assertEqual(self.direct("date,item price,sale price,state\n2027-01-05,10,50,CA\n")[0], 50)
+
+    def test_sale_types_that_sound_like_fees(self):
+        rows = "".join("2027-01-05,10,CA,%s\n" % t for t in ("Subscription fee", "Taxable", "Bank transfer", "Coffee",
+                                                             "Stripe fee", "payout", "Tax", "Google fee refund"))
+        self.assertEqual(self.direct("date,amount,state,type\n" + rows)[0], 40)
+
+    def test_threshold_lasts_this_year_and_next(self):
+        rows = "2027-03-01,600000,CA\n2028-03-01,1000,CA\n2029-03-01,1000,CA\n2030-03-01,1000,CA\n"
+        r = self.direct("date,amount,state\n" + rows, seller_in_ca=False)[1]
+        self.assertEqual(r["estimated_tax"], {"2028": 72.5})
+
+    def test_tax_inside_a_total_is_taken_out(self):
+        head = "date,total,tax,refund amount,state\n"
+        self.assertAlmostEqual(self.direct(head + "2027-01-05,107.25,7.25,,CA\n")[0], 100)
+        self.assertAlmostEqual(self.direct(head + "2027-01-05,107.25,7.25,107.25,CA\n")[0], 0)
+        self.assertIn("tax column", " ".join(self.direct("date,amount,tax,state\n2027-01-05,100,7,CA\n")[1]["notes"]))
 
 
 class Package(unittest.TestCase):

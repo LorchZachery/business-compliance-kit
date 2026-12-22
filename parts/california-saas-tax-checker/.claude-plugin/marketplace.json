@@ -11,7 +11,7 @@
     {
       "name": "california-saas-tax-checker",
       "source": "./",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Is your app, SaaS or download taxed in California from January 1, 2027 (SB 122, digital products), and who collects it? Checks each product, app store and direct sales, the $500,000 threshold and renewals, and reads Stripe, Paddle, Gumroad and Google Play sales exports to find California customers and estimate the tax. Not tax advice."
     }
   ]

@@ -79,7 +79,9 @@ def channel_of(s):
     return next((c for c, pat in CHANNEL_WORDS if re.search(r"\b(%s)" % pat, s)), None)
 
 
-RESULT_WORDS = [("not-connected", r"busy|fail|disconnect|not.connected|invalid|bounced|undeliver|out of service"),
+RESULT_WORDS = [(None, r"do not (?:contact|call)|\bdnc\b|wrong"),  # a person has to read these
+                ("no-answer", r"\bno contact|not contacted|unable|not reached|never|didn.?t"),
+                ("not-connected", r"busy|fail|disconnect|not.connected|invalid|bounced|undeliver|out of service"),
                 ("no-answer", r"no.?answer|unanswered|miss|reject|declin|not answered|abandon"),
                 ("voicemail", r"voice.?mail|\bvm\b|message|machine"), ("blocked", r"block"),
                 ("talked", r"contact|answered|spoke|talk|connected|promise|conversation|\brpc\b"),
@@ -92,7 +94,8 @@ HEADERS = {"time", "date", "date time", "datetime", "date/time", "timestamp", "c
 def result_of(s):
     """One of RESULTS from a dialer's or a person's words; None if it can't be read."""
     s = (s or "").strip().lower()
-    slug = re.sub(r"[\s_]+", "-", s)
+    s = re.sub(r"[\s_]+", " ", s)
+    slug = s.replace(" ", "-")
     return slug if slug in RESULTS else next((r for r, pat in RESULT_WORDS if re.search(pat, s)), None)
 
 
@@ -158,6 +161,9 @@ def load_log(path):
     return out, problems
 
 
+UNSURE = ("not-connected", "blocked")
+
+
 def excluded(c, previous):
     """Why New York City doesn't count this contact toward the limit, or None. previous: the contact before it."""
     if c["channel"] == "letter":
@@ -190,6 +196,11 @@ def finding(severity, rule, law, text, contacts):
 
 def responded(c):
     return c["result"] in ("talked", "replied") or (c["from"] == "me" and c["result"] not in ("no-answer", "not-connected", "blocked"))
+
+
+def contacted_after_stop(c, stop):
+    """Same or next day, or a call that may not have connected: too soon or too unsure to call a violation."""
+    return "check" if (c["time"].date() - stop["time"].date()).days <= 1 or c["result"] in UNSURE else "possible violation"
 
 
 def check_nyc(log):
@@ -270,7 +281,7 @@ def check_nyc(log):
             continue
         if c["timed"] and c["channel"] != "letter" and c["result"] != "not-connected" \
                 and not (8 <= c["time"].hour < 21) and "requested" not in c["flags"]:
-            out.append(finding("possible violation", "contact outside 8 a.m. to 9 p.m.", "6 RCNY 5-77(b)(1)(i)",
+            out.append(finding("check" if c["result"] == "blocked" else "possible violation", "contact outside 8 a.m. to 9 p.m.", "6 RCNY 5-77(b)(1)(i)",
                                "%s at %s Eastern." % (c["channel"].capitalize(), c["time"].strftime("%H:%M")), [c]))
         elif c["timed"] and (c["time"].hour, c["time"].minute) == (8, 0) and c["channel"] != "letter" \
                 and c["result"] != "not-connected":
@@ -279,12 +290,12 @@ def check_nyc(log):
         if stop and "requested" not in c["flags"]:
             one_ok = c["channel"] in ELECTRONIC | {"letter"} and written == 0
             written += c["channel"] in ELECTRONIC | {"letter"}
-            out.append(finding("check" if one_ok else "possible violation", "contact after you told them to stop",
+            out.append(finding("check" if one_ok else contacted_after_stop(c, stop), "contact after you told them to stop",
                                "6 RCNY 5-77(b)(4)", "%s after your stop request on %s. They get a reasonable time to act on it%s." % (
                                    c["channel"].capitalize(), stamp(stop), ", and may send one written notice that they are "
                                    "ending efforts or plan a specific legal step" if one_ok else ""), [c]))
         elif c["channel"] in stopped_channels and "requested" not in c["flags"]:
-            out.append(finding("possible violation", "used a channel you told them not to use", "6 RCNY 5-77(b)(8)",
+            out.append(finding(contacted_after_stop(c, stopped_channels[c["channel"]]), "used a channel you told them not to use", "6 RCNY 5-77(b)(8)",
                                "%s after you opted out of it on %s." % (c["channel"].capitalize(), stamp(stopped_channels[c["channel"]])), [c]))
         if "work" in c["flags"] and "consent" not in c["flags"]:
             out.append(finding("possible violation", "work phone or email without written consent", "6 RCNY 5-77(b)(6)",
@@ -299,10 +310,15 @@ def check_nyc(log):
     return out, windows, skipped
 
 
+def federal_calls(log):
+    """The calls Regulation F counts."""
+    return [c for c in log if c["from"] == "them" and c["channel"] in ("call", "voicemail")
+            and c["result"] not in UNSURE and not c["flags"] & {"requested", "consent"}]
+
+
 def check_federal(log):
     """12 CFR 1006.14(b): phone calls only, per debt."""
-    calls = [c for c in log if c["from"] == "them" and c["channel"] in ("call", "voicemail")
-             and c["result"] not in ("not-connected", "blocked") and not c["flags"] & {"requested", "consent"}]
+    calls = federal_calls(log)
     out, i = [], 0
     while i < len(calls):
         run = [c for c in calls[i:] if c["time"].date() - calls[i]["time"].date() < WEEK]
@@ -326,10 +342,23 @@ def check_federal(log):
     return out
 
 
+def check_federal_stop(log):
+    """Contact after a stop request, outside New York City: 15 U.S.C. 1692c(c)."""
+    stop = next((c for c in log if c["from"] == "me" and c["result"] == "stop"), None)
+    late = [c for c in log if stop and c["from"] == "them" and c["time"] > stop["time"]
+            and not c["flags"] & {"requested", "required", "court"}]
+    if not late:
+        return []
+    written = stop["channel"] not in ("call", "voicemail", "in-person")
+    return [finding("check", "contact after you told them to stop (federal)", "15 U.S.C. 1692c(c)",
+                    "%d contact%s after your stop request on %s. Federal law requires a collector to stop after it gets a written "
+                    "request%s. It may still send a notice that it is ending efforts or plans a specific legal step." %
+                    (len(late), "" if len(late) == 1 else "s", stamp(stop), "" if written else "; yours was spoken, so send one in writing"), late)]
+
+
 def next_call(log, day):
     """First date from `day` on which one more call stays within the federal limits."""
-    calls = [c["time"].date() for c in log if c["from"] == "them" and c["channel"] in ("call", "voicemail")
-             and c["result"] not in ("not-connected", "blocked") and not c["flags"] & {"requested", "consent"}]
+    calls = [c["time"].date() for c in federal_calls(log)]
     talks = [c["time"].date() for c in log if c["result"] == "talked" and c["channel"] in ("call", "voicemail")]
     while any(t <= day < t + WEEK for t in talks) or sum(d <= day < d + WEEK for d in calls) >= FED_MAX:
         day += dt.timedelta(days=1)
@@ -347,13 +376,31 @@ def analyze(log, nyc=True, original_creditor=False, as_of=None):
     groups = {}
     for c in log:
         groups.setdefault((same_name(c["collector"]), c["account"].lower()), []).append(c)
+    # A stop with no account number covers every account that collector has
+    mixed = set()
+    for (name, account), g in list(groups.items()):
+        named = [k for k in groups if k[0] == name and k[1]]
+        if account or not named:
+            continue
+        everywhere = [c for c in g if c["from"] == "me" and c["result"] in ("stop", "stop-channel")]
+        for k in named:
+            groups[k] = sorted(groups[k] + everywhere, key=lambda c: (c["time"], c["line"]))
+        if any(c["from"] == "them" for c in g):
+            mixed.add((name, ""))
+        else:
+            del groups[(name, "")]
     results = []
-    for g in groups.values():
+    for key, g in groups.items():
         found, windows, skipped = check_nyc(g) if nyc else ([], [], [])
         if not original_creditor:
-            found += check_federal(g)
+            found += check_federal(g) + ([] if nyc else check_federal_stop(g))
+        if key in mixed:
+            theirs = [c for c in g if c["from"] == "them"]
+            found.append(finding("check", "contacts with no account number", "6 RCNY 5-77(b)(1)(iii)(B)" if nyc else "12 CFR 1006.14(b)(4)",
+                                 "This collector also has contacts under a named account. The limits count each account "
+                                 "separately, so add the account to these rows if you know it.", theirs))
         found.sort(key=lambda f: (f["severity"] != "possible violation", f["times"][0]))
-        r = {"collector": g[0]["collector"], "account": g[0]["account"], "contacts": sum(c["from"] == "them" for c in g),
+        r = {"collector": g[0]["collector"], "account": next((c["account"] for c in g if c["account"]), ""), "contacts": sum(c["from"] == "them" for c in g),
              "first": stamp(g[0]), "last": stamp(g[-1]), "findings": found,
              "windows": [dict(w, start=str(w["start"]), end=str(w["end"])) for w in windows], "not_counted": skipped}
         if as_of:

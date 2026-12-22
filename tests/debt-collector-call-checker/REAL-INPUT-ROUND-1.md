@@ -9,3 +9,6 @@ times read as Eastern; the person's own unanswered call counted as a response; s
 channels missing from the next date; numeric Android types; company-suffix name variants; exactly 8 a.m.
 
 Right from the start: period boundaries, separate accounts, not-counted contacts, stop requests, federal counting.
+
+A code review the same day found nine more here (stop requests with no account, importing twice, "No Contact", federal stop
+requests, letters citing rules that don't apply, blocked calls, Eastern Time). Tests: `ReviewRound1`.

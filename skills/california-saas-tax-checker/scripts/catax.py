@@ -71,7 +71,7 @@ KINDS = {
 }
 FREE_KINDS_ON_MEDIA = {"game", "ebook", "audio", "video", "art"}
 
-MARKETPLACES = ["apple app store", "google play", "app store", "play store", "apple", "google", "microsoft store",
+MARKETPLACES = ["apple app store", "google play", "app store", "play store", "microsoft store",
                 "steam", "shopify app store", "chrome web store", "amazon appstore", "atlassian marketplace", "etsy"]
 MERCHANTS_OF_RECORD = ["paddle", "lemon squeezy", "lemonsqueezy", "fastspring", "gumroad", "polar", "cleverbridge",
                        "2checkout", "stripe managed payments", "digital river"]
@@ -86,7 +86,9 @@ def channel(name):
         return "unknown"
     if n in ("apple pay", "google pay"):  # ways to pay on your own site, not stores
         return "direct"
-    for group, names in (("merchant-of-record", MERCHANTS_OF_RECORD), ("marketplace", MARKETPLACES + ["marketplace"]),
+    if n in ("apple", "google"):  # only as the whole name: "Google Ads" is where a buyer came from
+        return "marketplace"
+    for group, names in (("merchant-of-record", MERCHANTS_OF_RECORD + ["merchant of record"]), ("marketplace", MARKETPLACES + ["marketplace"]),
                          ("direct", DIRECT)):
         if any(n == x or x in n for x in names):
             return group

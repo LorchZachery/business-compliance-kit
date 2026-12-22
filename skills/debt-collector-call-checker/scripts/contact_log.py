@@ -11,6 +11,7 @@ Log columns: time, from (them or me), channel, collector, account, result, flags
 collector-log.csv. Not legal advice.
 """
 import argparse
+import collections
 import csv
 import datetime as dt
 import json
@@ -41,6 +42,22 @@ def append(path, rows):
         if new:
             w.writeheader()
         w.writerows(rows)
+
+
+def not_logged(path, rows, by_account):
+    """The rows that aren't in the log yet, so importing a file twice doesn't double the count."""
+    if not os.path.exists(path):
+        return rows
+    def key(c):
+        return (c["time"], c["from"], L.same_name(c["collector"]), c["account"].lower() if by_account else "")
+    seen = collections.Counter(key(dict(c, time=L.stamp(c))) for c in L.load_log(path)[0])
+    new = []
+    for r in rows:
+        if seen[key(r)] > 0:
+            seen[key(r)] -= 1
+        else:
+            new.append(r)
+    return new
 
 
 def digits(s):
@@ -148,7 +165,7 @@ def main(argv=None):
     a.add_argument("--collector", required=True)
     a.add_argument("--channel", required=True, choices=L.CHANNELS)
     a.add_argument("--from", dest="who", choices=["them", "me"], default="them")
-    a.add_argument("--at", help="YYYY-MM-DD HH:MM; default now")
+    a.add_argument("--at", help="YYYY-MM-DD HH:MM; default now. Eastern Time")
     a.add_argument("--account", default="")
     a.add_argument("--result", default="", choices=L.RESULTS)
     a.add_argument("--flags", default="", help="any of: " + ", ".join(L.FLAGS))
@@ -171,7 +188,7 @@ def main(argv=None):
 
     if o.cmd == "add":
         try:
-            t, timed = L.parse_time(o.at) if o.at else (dt.datetime.now(), True)
+            t, timed = L.parse_time(o.at) if o.at else (L.eastern(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)), True)
         except ValueError as e:
             ap.error(str(e))
         bad = set(re.split(r"[\s;,|]+", o.flags.lower())) - set(L.FLAGS) - {""}
@@ -187,9 +204,11 @@ def main(argv=None):
         if o.kept_by == "me" and not o.number:
             ap.error("give the collector's number with --number, or every call on the phone would be logged")
         rows, other, problems = import_calls(o.file, o.collector, o.number, o.account, o.kept_by)
-        if rows:
-            append(o.log, rows)
-        print("Added %d calls to %s. Skipped %d from other numbers." % (len(rows), o.log, other))
+        new = not_logged(o.log, rows, o.kept_by == "collector")
+        if new:
+            append(o.log, new)
+        print("Added %d calls to %s. Skipped %d from other numbers and %d already in the log." %
+              (len(new), o.log, other, len(rows) - len(new)))
         for p in problems:
             print("Check " + p)
         return 0 if rows else 1

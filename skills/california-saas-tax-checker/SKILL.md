@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library only. Works offline; no account, no upload.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # California SaaS Tax Checker
@@ -39,7 +39,9 @@ Scripts are in `scripts/`; each takes `--help` and `--json`. On Windows use `py`
    Sold with a service or other content? Use `bundle` and explain that it depends on what the buyer is really paying for.
 2. **A sales export.** `python3 scripts/check_sales.py payments.csv --kind saas --seller-in-ca no --out taxable.csv`
    - Several products: `--products products.csv` with columns `product,kind`. Run once without it to see the product names.
-   - Files from a store: `--sold-through "Google Play"`. Run separately from direct sales, or add a `channel` column.
+   - Say where the file's sales were made: `--sold-through Paddle`, `Gumroad`, `"Google Play"`. Those normally collect the tax
+     themselves. Gumroad and Google Play files are recognized; Paddle files aren't. Run them separately from direct sales, or
+     add a `channel` column.
    - Apple's App Store Connect sales report can't be used: it has no buyer state. Apple collects the tax on those sales.
    - Ask for an export with the customer's state and ZIP. Without an address no sale can be placed in California.
    Read out the headline, the $500,000 progress and everything under "Check these".

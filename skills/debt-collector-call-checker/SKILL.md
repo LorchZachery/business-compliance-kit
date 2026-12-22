@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library only. Works offline; no account, no upload.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Debt Collector Call Checker
@@ -39,7 +39,9 @@ Scripts are in `scripts/`; each takes `--help`, and the report and draft take `-
    - Results: no-answer, talked, voicemail, replied, not-connected, blocked. Flags: `requested` (they asked for this
      contact), `consent`, `work`, `required`, `court`, `consent-request`.
    - A missed call and the voicemail it left are one contact: log it once, as voicemail.
-   - Different debts need different `--account` values. The limit is per account.
+   - Different debts need different `--account` values, because the limit is per account. If one debt has an account number,
+     put it on all of that debt's rows. A stop request with no account covers every account of that collector.
+   - Importing the same file again adds only new calls.
 2. **Check it.** `python3 scripts/contact_log.py report collector-log.csv --nyc yes`
    Add `--original-creditor yes` if it is the company first owed the money. Read out the findings, what wasn't counted
    and why, and any rows it couldn't read. Exit code 1 means it found a possible violation.

@@ -26,9 +26,9 @@ import catax as C  # noqa: E402
 COLS = {
     "access": ["access start", "access start date", "service start", "period start", "subscription period start",
                "start date", "license start", "current period start (utc)"],
-    "date": ["order charged date", "purchase date", "created date (utc)", "created (utc)", "transaction date", "date (utc)", "order date", "purchase date",
-             "payment date", "charged date", "sale date", "invoice date", "date", "created", "created at"],
-    "amount": ["item price", "sale price", "amount", "amount (buyer currency)", "gross", "gross sales", "total", "price",
+    "date": ["order charged date", "purchase date", "created date (utc)", "created (utc)", "transaction date", "date (utc)",
+             "order date", "payment date", "charged date", "sale date", "invoice date", "date", "created", "created at"],
+    "amount": ["sale price", "item price", "amount", "amount (buyer currency)", "gross", "gross sales", "total", "price",
                "subtotal", "charged amount"],
     "tax": ["tax", "tax amount", "sales tax", "taxes collected"],
     "refund": ["amount refunded", "refunded amount", "refund amount", "partial refund"],
@@ -37,7 +37,7 @@ COLS = {
     "currency": ["currency", "buyer currency", "transaction currency", "currency of sale"],
     "status": ["status", "payment status", "financial status", "order status"],
     "product": ["product title", "product name", "product", "item name", "item", "plan", "description", "sku id"],
-    "channel": ["channel", "sold through", "store", "platform", "source", "marketplace", "processor"],
+    "channel": ["channel", "sold through", "store", "platform", "marketplace", "processor"],
     "customer": ["customer email", "buyer email", "email", "customer id", "customer", "buyer", "purchase email"],
     "type": ["transaction type", "type", "reporting category"],
 }
@@ -50,6 +50,11 @@ ZIP_WORDS = ["zip", "postal code", "zip code", "postcode", "zip/postal code", "p
 COUNTRY_WORDS = ["country", "country code", "country of buyer"]
 BAD_STATUS = re.compile(r"fail|cancel|void|declin|incomplete|requires|pending|uncollectible|draft", re.I)
 UNPAID = re.compile(r"past.?due|billed|unpaid|open|ready", re.I)
+# Rows that aren't sales, by the exact types Stripe, Google Play and similar exports use
+NOT_A_SALE = re.compile(r"(?:payouts?|transfers?)(?: (?:failure|cancel|reversal|refund))?|(?:(?:google|stripe|paypal|processing|"
+                        r"platform|application|network) )?fees?(?: refunds?| reversals?)?|(?:other |balance )?adjustments?|"
+                        r"tax(?:es)?(?: refunds?| withholding)?|withdrawals?|top.?ups?", re.I)
+WITH_TAX = {"total", "charged amount"}  # these include tax; "amount" and "gross" may
 FOREIGN = re.compile(r"[€£¥₹₩₽]|\b(?:eur|gbp|cad|aud|jpy|inr|chf|nzd|sek|nok|dkk|brl|mxn)\b|\b(?:c|a|ca|au|nz)\$", re.I)
 BLANK = {"n/a", "na", "none", "null", "unknown", "-", "--"}
 DATE_FORMATS = ["%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%Y/%m/%d", "%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d-%b-%Y",
@@ -174,11 +179,22 @@ def load_products(path):
     return out
 
 
-def analyze(files, kind=None, products=None, sold_through=None, seller_in_ca=None, presence=False):
+def made_by(headers):
+    """The store an export clearly comes from, by its own column names, or None."""
+    h = set(headers)
+    if {"purchase id", "purchase email", "sale price"} <= h:
+        return "Gumroad"
+    if {"order charged date", "sku id"} <= h or {"amount (merchant currency)", "sku id"} <= h:
+        return "Google Play"
+    return None
+
+
+def read_sales(files, kind=None, products=None, sold_through=None):
+    """(sales in order, counts of rows left out, notes) from the exports."""
     products = products or {}
     sales, notes = [], []
     skipped = {"bad_status": 0, "not_a_sale": 0, "no_date_or_amount": 0, "other_currency": 0}
-    unread, unpaid = [], 0
+    unread, unpaid, part_refunds, maybe_taxed = [], 0, 0, False
     for path in files:
         headers, original, rows = read_table(path)
         col = {k: find(headers, v) for k, v in COLS.items()}
@@ -191,12 +207,17 @@ def analyze(files, kind=None, products=None, sold_through=None, seller_in_ca=Non
         addresses = address_columns(headers)
         if not addresses:
             notes.append("%s has no state, ZIP or country column, so no sale can be placed in California." % os.path.basename(path))
+        store = None if sold_through or col["channel"] is not None else made_by(headers)
+        if store:
+            notes.append("%s looks like a %s export, so its sales are treated as sold through %s. If you sold them yourself, "
+                         "run again with --sold-through direct." % (os.path.basename(path), store, store))
+        amount_name = headers[col["amount"]]
         for n, row in rows:
             get = lambda k: row[col[k]].strip() if col[k] is not None and col[k] < len(row) else ""  # noqa: E731
             if BAD_STATUS.search(get("status")):
                 skipped["bad_status"] += 1
                 continue
-            if re.search(r"payout|transfer|\bfees?\b|adjust|^tax", get("type"), re.I):
+            if NOT_A_SALE.fullmatch(get("type").replace("_", " ")):
                 skipped["not_a_sale"] += 1
                 continue
             paid, access, amount = parse_date(get("date")), parse_date(get("access")), parse_amount(get("amount"))
@@ -209,18 +230,44 @@ def analyze(files, kind=None, products=None, sold_through=None, seller_in_ca=Non
                 skipped["other_currency"] += 1
                 continue
             unpaid += bool(UNPAID.search(get("status")))
-            amount -= abs(parse_amount(get("refund")) or 0)
+            tax, refund, status = parse_amount(get("tax")) or 0, abs(parse_amount(get("refund")) or 0), get("status").lower()
+            before_tax = (amount - tax) / amount if amount_name in WITH_TAX and amount else 1
+            maybe_taxed |= bool(tax) and amount_name in ("amount", "gross", "gross sales")
+            if "refunded" in status and not refund and amount > 0:
+                if "partial" in status:
+                    part_refunds += 1
+                else:
+                    amount = 0.0
+            amount = (amount - refund) * before_tax
             if get("full_refund").lower() in ("1", "true", "yes"):
                 amount = 0.0
             minute = clock(get("time"))
             if minute is None and col["date"] is not None:
                 minute = clock(get("date"))
             product = get("product")
-            sales.append({"file": os.path.basename(path), "line": n, "date": access or paid, "from_access": access is not None, "minute": minute,
-                          "amount": amount, "tax": parse_amount(get("tax")), "product": product,
+            sales.append({"file": os.path.basename(path), "line": n, "date": access or paid, "from_access": access is not None,
+                          "minute": minute, "amount": amount, "product": product,
                           "kind": products.get(norm(product), kind), "customer": get("customer").lower(),
-                          "channel": C.channel(get("channel") or sold_through or "direct"), "where": where(row, addresses)})
+                          "channel": C.channel(get("channel") or sold_through or store or "direct"), "where": where(row, addresses)})
     sales.sort(key=lambda s: (s["date"], s["minute"] is None, s["minute"] or 0))
+    if skipped["other_currency"]:
+        notes.append("%d sales in other currencies were left out. Convert them to US dollars and run again." % skipped["other_currency"])
+    if unread:
+        notes.append("Couldn't read a date, access date or amount on: %s%s. Fix those rows if they are sales." %
+                     ("; ".join(unread[:10]), " and %d more" % (len(unread) - 10) if len(unread) > 10 else ""))
+    if unpaid:
+        notes.append("%d sales are open, billed or past due. They are counted, because the tax depends on when access starts, "
+                     "not on payment." % unpaid)
+    if part_refunds:
+        notes.append("%d partly refunded sales have no refund amount in the file, so they are counted in full." % part_refunds)
+    if maybe_taxed:
+        notes.append("The file has a tax column. If the amounts already include that tax, the estimate is a little high.")
+    return sales, skipped, notes
+
+
+def analyze(files, kind=None, products=None, sold_through=None, seller_in_ca=None, presence=False):
+    """(report, the direct sales the estimate is based on)."""
+    sales, skipped, notes = read_sales(files, kind, products, sold_through)
 
     # A California address in the last 12 months holds unless the buyer gives an exemption certificate: Reg. 1600(d)(3)(C)
     last_ca, moved = {}, []
@@ -255,9 +302,9 @@ def analyze(files, kind=None, products=None, sold_through=None, seller_in_ca=Non
             continue
         running[y] = running.get(y, 0) + s["amount"]
         peak = max(peak, running[y])
-        if crossed:
+        if y in crossed or str(int(y) - 1) in crossed:  # this or last calendar year: RTC 6203(c)(4)
             after_crossing.add(id(s))
-            same_day += s["minute"] is None and str(s["date"]) == min(crossed.values())
+            same_day += s["minute"] is None and str(s["date"]) == crossed.get(y)
         if running[y] > C.NEXUS and y not in crossed:
             crossed[y] = str(s["date"])
         if s["customer"]:
@@ -296,14 +343,6 @@ def analyze(files, kind=None, products=None, sold_through=None, seller_in_ca=Non
         y = str(s["date"].year)
         est[y] = est.get(y, 0) + s["amount"]
     est = {y: v for y, v in est.items() if v > 0}
-    if skipped["other_currency"]:
-        notes.append("%d sales in other currencies were left out. Convert them to US dollars and run again." % skipped["other_currency"])
-    if unread:
-        notes.append("Couldn't read a date, access date or amount on: %s%s. Fix those rows if they are sales." %
-                     ("; ".join(unread[:10]), " and %d more" % (len(unread) - 10) if len(unread) > 10 else ""))
-    if unpaid:
-        notes.append("%d sales are open, billed or past due. They are counted, because the tax depends on when access starts, "
-                     "not on payment." % unpaid)
     if unknown_place > 0:
         notes.append("$%s of 2027 or later sales have no usable address. The law treats a sale as outside California only "
                      "if you made a reasonable effort to get the address (RTC 6054)." % format(unknown_place, ",.2f"))
@@ -401,6 +440,8 @@ def main(argv=None):
     for p in a.files + ([a.products] if a.products else []):
         if not os.path.isfile(p):
             ap.error("no such file: " + p)
+    if a.out and os.path.exists(a.out) and any(os.path.samefile(a.out, p) for p in a.files + ([a.products] if a.products else [])):
+        ap.error("--out is one of the input files. Use a new file name, or your export would be overwritten")
     r, liable = analyze(a.files, a.kind, load_products(a.products) if a.products else None, a.sold_through,
                         {"yes": True, "no": False, "unknown": None}[a.seller_in_ca], a.presence == "yes")
     if a.out:

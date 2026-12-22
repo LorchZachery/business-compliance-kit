@@ -10,3 +10,6 @@ $500,000 line giving a negative tax; same-day sales after the crossing; unreadab
 App Store Connect now gets a clear message; Apple Pay read as a store.
 
 Right from the start: Stripe totals to the cent, 12-month address rule, Canada's "CA", December plans that start in January.
+
+A code review the same day found eight more problems here (platform sales, refunds, type words, unit price, tax in totals,
+the two-year threshold, overwriting an input). Tests: `ReviewRound1`.
