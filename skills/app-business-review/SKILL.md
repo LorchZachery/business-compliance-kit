@@ -4,7 +4,7 @@ description: "Is my app ready to launch? Pre-launch business review and app laun
 license: MIT
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.3"
+  version: "1.0.4"
   homepage: https://github.com/LorchZachery/app-business-review
 ---
 
@@ -32,7 +32,7 @@ link)? Skip the scripts and do sections C and the store-process parts of B from 
 ## 1. Scan with the scripts
 
 The scripts are in `scripts/` next to this file. They use only the Python 3 standard library,
-so they run anywhere Python runs. Use the full path to this skill's folder if needed.
+so they run anywhere Python runs. Use the full path to this skill's folder if needed. On Windows, use `py` (or `python`) if `python3` isn't found.
 
 ```
 python3 scripts/scan_app.py <repo>                          # platforms, SDKs, data inventory, permissions, privacy manifest, hygiene

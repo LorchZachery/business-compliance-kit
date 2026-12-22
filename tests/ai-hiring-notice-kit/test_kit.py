@@ -558,5 +558,26 @@ class KitReviewRegressions(unittest.TestCase):
             self.assertIn("Ella Moore", raw.splitlines()[-1])
 
 
+class AuditFixes(unittest.TestCase):
+    """Skill audit, 2026-12-21."""
+    def test_folder_and_odd_encodings(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(H.InputError):
+                H.load_answers(d)
+            with self.assertRaises(H.InputError):
+                deadlines.read_csv(d)
+            with self.assertRaises(H.InputError):
+                H.read_ats(d)
+            with open(SMALL, encoding="utf-8") as f:
+                small = f.read()
+            for enc in ("utf-16", "cp1252"):
+                p = os.path.join(d, enc + ".json")
+                wr(p, small.encode(enc, "replace"))
+                self.assertEqual(H.load_answers(p)[0], H.load_answers(SMALL)[0])
+            p = os.path.join(d, "log.csv")
+            wr(p, "person,request_type\nJos\u00e9,access,extra\n".encode("cp1252"))
+            self.assertEqual("Jos\u00e9", deadlines.read_csv(p)[0]["person"])
+
+
 if __name__ == "__main__":
     unittest.main()

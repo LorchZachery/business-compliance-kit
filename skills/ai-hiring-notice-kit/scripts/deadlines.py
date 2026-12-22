@@ -24,7 +24,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hiringlib import (DISCLAIMER, LAWS, InputError, add_days, deadline, md_table, parse_date,  # noqa: E402
+from hiringlib import (read_text_any, DISCLAIMER, LAWS, InputError, add_days, deadline, md_table, parse_date,  # noqa: E402
                        sub_business_days, today_arg)
 
 CO_START = parse_date(LAWS["CO"]["effective"])
@@ -89,10 +89,9 @@ def due_items(law, rtype, received, extended=False):
 
 
 def read_csv(path):
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        text = f.read()
-    rows = list(csv.DictReader(io.StringIO(text)))
-    return [{(k or "").strip().lower().replace(" ", "_"): (v or "").strip() for k, v in r.items()} for r in rows]
+    rows = list(csv.DictReader(io.StringIO(read_text_any(path)[0], newline="")))
+    return [{(k or "").strip().lower().replace(" ", "_"): (v or "").strip() for k, v in r.items()
+             if k is not None} for r in rows]
 
 
 def check(paths, today):
@@ -222,4 +221,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

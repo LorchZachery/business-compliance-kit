@@ -11,7 +11,7 @@
     {
       "name": "ai-hiring-notice-kit",
       "source": "./",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Check AI hiring tools against the 2027 state rules and write the notices, Colorado adverse outcome disclosures from an ATS export, a rights page and a deadline tracker. Drafts for counsel, not legal advice."
     }
   ]
