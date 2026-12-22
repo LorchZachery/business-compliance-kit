@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library only. Works offline; files never leave the computer.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 1099 Contractor Sorter

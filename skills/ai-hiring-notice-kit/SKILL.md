@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library only. Works offline on the user's own files; no account, no upload.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # AI Hiring Notice Kit
@@ -30,7 +30,7 @@ hold the rules as checked against primary sources (`references/laws.md`, dated),
 
 ## Workflow
 
-Scripts are in `scripts/`. Every script takes `--help` and `--json`.
+Scripts are in `scripts/`. Every script takes `--help` and `--json`. On Windows, use `py` (or `python`) if `python3` isn't found.
 
 1. **Answers file.** `python3 scripts/check_tools.py --template > answers.json`, then fill it in with the user using
    the questions in `references/answers-format.md`: where applicants and employees live, every tool (including

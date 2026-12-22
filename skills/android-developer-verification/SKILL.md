@@ -5,7 +5,7 @@ license: MIT
 compatibility: Scripts need Python 3.9+ (standard library only). Web access is recommended to re-check Google's dates.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.3"
+  version: "1.0.4"
   homepage: https://github.com/LorchZachery/android-developer-verification
 ---
 
@@ -30,7 +30,7 @@ Google now requires apps installed on certified Android devices to come from a d
 | `scripts/checklist.py` | The per-package checklist, account advice and deadline status by country. |
 | `scripts/rules.json` | Dates behind `checklist.py`. Update it together with `rules-and-timeline.md`. |
 
-Run scripts with `python3 <skill-dir>/scripts/<name>.py`. All accept `--help` and `--json` (markdown is the default). They only read files and never change the user's repo.
+Run scripts with `python3 <skill-dir>/scripts/<name>.py`. All accept `--help` and `--json` (markdown is the default). They only read files and never change the user's repo. On Windows, use `py` (or `python`) if `python3` isn't found.
 
 ## Workflow
 

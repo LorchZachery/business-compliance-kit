@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access to verify current law status. Scripts need Python 3 (standard library only).
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.2"
+  version: "1.0.3"
   homepage: https://github.com/LorchZachery/app-store-age-verification
 ---
 
@@ -28,7 +28,7 @@ This skill helps a developer meet US app-store and OS age-assurance laws and imp
 | `scripts/scan_age_gating.py` | Scanning the user's repo. |
 | `scripts/laws.json` | The data behind `applicability.py`. Update it together with `laws.md`. |
 
-Run scripts with `python3 <skill-dir>/scripts/<name>.py`. Both accept `--help` and `--format json|markdown`. They only read files and never change the user's repo.
+Run scripts with `python3 <skill-dir>/scripts/<name>.py`. Both accept `--help` and `--format json|markdown`. They only read files and never change the user's repo. On Windows, use `py` (or `python`) if `python3` isn't found.
 
 ## Workflow
 

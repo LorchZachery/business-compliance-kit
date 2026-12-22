@@ -167,8 +167,7 @@ def load_answers(path_or_text, today=None):
     else:
         text = path_or_text
         if os.path.exists(str(path_or_text)):
-            with open(path_or_text, encoding="utf-8-sig") as f:
-                text = f.read()
+            text = read_text_any(path_or_text)[0]
         elif re.search(r"\.(json|txt)$", str(text).strip(), re.I) and not str(text).lstrip().startswith("{"):
             raise InputError(f"Answers file not found: {text}")
         try:
@@ -619,6 +618,8 @@ def map_columns(headers):
 def read_ats(path_or_text):
     """Read an ATS export (CSV/TSV text or path). Returns (rows, info)."""
     text = path_or_text
+    if os.path.isdir(str(path_or_text)):
+        raise InputError(f"{path_or_text} is a folder. Pass the CSV file inside it.")
     if os.path.exists(str(path_or_text)):
         with open(path_or_text, "rb") as f:
             data = f.read()
@@ -809,8 +810,14 @@ def write_keep_edits(path, text):
 
 def read_text_any(path):
     """Read a text file saved as UTF-8 or by Excel on Windows (cp1252). Returns (text, encoding)."""
-    with open(path, "rb") as f:
-        raw = f.read()
+    try:
+        with open(path, "rb") as f:
+            raw = f.read()
+    except OSError as e:
+        raise InputError(f"Can't read {path}: " + ("it is a folder; pass the file inside it." if os.path.isdir(path)
+                                                   else (e.strerror or str(e)) + "."))
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16", "replace"), "utf-16-le" if raw[0] == 0xff else "utf-16-be"
     for enc in ("utf-8-sig", "cp1252", "latin-1"):
         try:
             return raw.decode(enc), enc

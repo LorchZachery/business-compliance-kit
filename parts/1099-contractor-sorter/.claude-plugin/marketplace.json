@@ -11,7 +11,7 @@
     {
       "name": "1099-contractor-sorter",
       "source": "./",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Sort a year of payment exports into who needs a 1099 under the new $2,000 threshold, with state rules, W-9 requests and due dates. Not tax advice."
     }
   ]

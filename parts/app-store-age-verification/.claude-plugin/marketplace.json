@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "App store age verification skill for developers: Texas SB 2420, California AB 1043, Declared Age Range and Play Age Signals.",
-    "version": "1.0.2"
+    "version": "1.0.3"
   },
   "plugins": [
     {

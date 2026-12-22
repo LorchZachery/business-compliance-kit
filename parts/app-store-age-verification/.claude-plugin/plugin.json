@@ -1,6 +1,6 @@
 {
   "name": "app-store-age-verification",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "App store age verification for developers: comply with Texas SB 2420, Utah, Louisiana and Alabama App Store Accountability Acts and California AB 1043, and implement Apple's Declared Age Range and Google's Play Age Signals APIs. Scans your repo, checks current law status, writes iOS, Android, React Native and Flutter code, and gives a test plan. Not legal advice.",
   "author": {
     "name": "Lorch Labs LLC",
