@@ -1,0 +1,5 @@
+Date,Time,Phone Number,Origination,Destination,Min,Type,Direction
+01/05/2027,8:00 AM,800-555-0100,New York NY,Incoming CL,2,Voice,Incoming
+01/06/2027,9:00 PM,800-555-0100,New York NY,Incoming CL,1,Voice,Incoming
+01/07/2027,12:10 PM,800-555-0100,New York NY,Toll Free CL,14,Voice,Outgoing
+01/08/2027,12:10 PM,212-555-0199,New York NY,Toll Free CL,14,Voice,Outgoing

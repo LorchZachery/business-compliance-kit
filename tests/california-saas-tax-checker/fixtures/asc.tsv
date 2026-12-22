@@ -1,0 +1,4 @@
+Provider	Provider Country	SKU	Developer	Title	Version	Product Type Identifier	Units	Developer Proceeds	Begin Date	End Date	Customer Currency	Country Code	Currency of Proceeds	Apple Identifier	Customer Price	Promo Code	Parent Identifier	Subscription	Period	Category	CMB	Device	Supported Platforms	Proceeds Reason	Preserved Pricing	Client	Order Type
+APPLE	US	pro	Me	My App		IAY	12	7.00	01/05/2027	01/05/2027	USD	US	USD		9.99												
+APPLE	US	pro	Me	My App		IAY	-1	7.00	01/05/2027	01/05/2027	USD	US	USD		-9.99												
+APPLE	US	pro	Me	My App		IAY	3	6	01/05/2027	01/05/2027	EUR	DE	EUR		8.99												

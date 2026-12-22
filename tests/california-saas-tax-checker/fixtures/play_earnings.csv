@@ -1,0 +1,12 @@
+Description,Transaction Date,Transaction Time,Tax Type,Transaction Type,Refund Type,Product Title,Product id,Product Type,Sku Id,Hardware,Buyer Country,Buyer State,Buyer Postal Code,Buyer Currency,Amount (Buyer Currency),Currency Conversion Rate,Merchant Currency,Amount (Merchant Currency),Base Plan ID,Offer ID
+GPA.1,"Jan 5, 2027",9:12:33 AM PST,,Charge,,My App (com.x),com.x,1,pro,,US,CA,94110,USD,10.00,1.0,USD,10.00,,
+GPA.1,"Jan 5, 2027",9:12:33 AM PST,,Google fee,,My App (com.x),com.x,1,pro,,US,CA,94110,USD,-1.50,1.0,USD,-1.50,,
+GPA.1,"Jan 5, 2027",9:12:33 AM PST,Sales tax,Tax,,My App (com.x),com.x,1,pro,,US,CA,94110,USD,0.73,1.0,USD,0.73,,
+GPA.2,"Jan 5, 2027",9:12:33 AM PST,,Charge,,My App (com.x),com.x,1,pro,,US,CA,94110,USD,20.00,1.0,USD,20.00,,
+GPA.2,"Jan 5, 2027",9:12:33 AM PST,,Google fee,,My App (com.x),com.x,1,pro,,US,CA,94110,USD,-3.00,1.0,USD,-3.00,,
+GPA.2,"Jan 5, 2027",9:12:33 AM PST,,Charge refund,,My App (com.x),com.x,1,pro,,US,CA,94110,USD,-20.00,1.0,USD,-20.00,,
+GPA.2,"Jan 5, 2027",9:12:33 AM PST,,Google fee refund,,My App (com.x),com.x,1,pro,,US,CA,94110,USD,3.00,1.0,USD,3.00,,
+GPA.2,"Jan 5, 2027",9:12:33 AM PST,,Tax,,My App (com.x),com.x,1,pro,,US,CA,94110,USD,1.45,1.0,USD,1.45,,
+GPA.2,"Jan 5, 2027",9:12:33 AM PST,,Tax refund,,My App (com.x),com.x,1,pro,,US,CA,94110,USD,-1.45,1.0,USD,-1.45,,
+GPA.3,"Jan 5, 2027",9:12:33 AM PST,,Charge,,My App (com.x),com.x,1,pro,,GB,England,SW1A 1AA,GBP,9.00,1.0,USD,11.30,,
+GPA.4,"Jan 5, 2027",9:12:33 AM PST,,Charge,,My App (com.x),com.x,1,pro,,US,TX,75001,USD,5.00,1.0,USD,5.00,,

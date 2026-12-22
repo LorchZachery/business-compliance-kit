@@ -1,7 +1,7 @@
 {
   "name": "business-compliance-kit",
-  "version": "1.0.1",
-  "description": "Business Compliance Kit: six tools for the new rules of 2026-2027 in one plugin. Who needs a 1099 under the new $2,000 threshold (from your payment exports), AI hiring notices and rejection letters (Colorado SB 26-189, California ADMT, Illinois, NYC), California AB 1609 right to a human agent, app store age verification laws (Texas SB 2420, California AB 1043), Android developer verification, and a pre-launch legal and privacy review of your app. Not legal or tax advice.",
+  "version": "1.1.0",
+  "description": "Business Compliance Kit: eight tools for the new rules of 2026-2027 in one plugin. Who needs a 1099 under the new $2,000 threshold (from your payment exports), AI hiring notices and rejection letters (Colorado SB 26-189, California ADMT, Illinois, NYC), California AB 1609 right to a human agent, app store age verification laws (Texas SB 2420, California AB 1043), Android developer verification, a pre-launch legal and privacy review of your app, California's 2027 sales tax on SaaS and apps (SB 122), and debt collector contact limits (NYC SHIELD Rule, Regulation F). Not legal or tax advice.",
   "author": {
     "name": "Lorch Labs LLC",
     "url": "https://lorchlabs.com"
@@ -69,6 +69,28 @@
     "utah app store age verification law",
     "louisiana app store age verification law",
     "alabama app store age verification law",
-    "declared age range api"
+    "declared age range api",
+    "california saas tax",
+    "sb 122",
+    "california software tax",
+    "digital products tax",
+    "saas sales tax",
+    "is saas taxable in california",
+    "cdtfa",
+    "sales tax",
+    "economic nexus",
+    "app developer tax",
+    "stripe export",
+    "debt collector harassment",
+    "debt collector calls",
+    "how many times can a debt collector call",
+    "nyc shield rule",
+    "6 rcny 5-77",
+    "regulation f",
+    "fdcpa",
+    "debt collection",
+    "stop debt collector calls",
+    "call log",
+    "debt collection compliance"
   ]
 }

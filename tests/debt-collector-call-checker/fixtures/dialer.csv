@@ -1,0 +1,10 @@
+Call Date,Phone Number,Campaign,Account Number,Agent,Disposition,Talk Time,Direction
+2027-01-05 10:00:00,9175550001,Early,A-1,jd,No Answer,0:00:00,Outbound
+2027-01-06 10:00:00,9175550001,Early,A-1,jd,Left Message,0:00:25,Outbound
+2027-01-07 10:00:00,9175550001,Early,A-1,jd,Right Party Contact,0:03:10,Outbound
+2027-01-08 10:00:00,9175550001,Early,A-1,jd,Answering Machine,0:00:25,Outbound
+2027-01-05 10:05:00,9175550002,Early,B-2,jd,Busy,0:00:00,Outbound
+2027-01-06 10:05:00,9175550002,Early,B-2,jd,Invalid Number,0:00:00,Outbound
+2027-01-07 10:05:00,9175550002,Early,B-2,jd,Connected,0:02:00,Inbound
+2027-01-08 10:05:00,9175550002,Early,B-2,jd,Voicemail Left,0:00:20,Outbound
+2027-01-05 10:05:00,9175550003,Early,C-3,jd,SMS Sent,0:00:00,Outbound

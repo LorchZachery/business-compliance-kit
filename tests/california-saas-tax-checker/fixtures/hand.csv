@@ -1,0 +1,19 @@
+Date,Customer,Product,State,Zip,Country,Amount,Notes
+1/5/2027,Ann,Pro,CA,94107,US,$100.00,
+01/06/27,Bob,Pro,Calif.,,US,$100.00,
+"Jan 7, 2027",Cat,Pro,California,,USA,"$1,000.00",
+2027-01-08,Dan,Pro,US-CA,,US,$100.00,
+,,,,,,,
+9 Jan 2027,Eve,Pro,ca,,,USD 100.00,
+2027-01-10,Ann,Pro,CA,94107,US,-$40.00,refund
+2027-01-11,Ann,Pro,CA,94107,US,($10.00),refund
+2027.01.12,Fay,Pro,CA,94107,US,$100.00,
+Jan 13 2027,Gus,Pro,CA,94107,US,$100.00,
+Tue 1/14/2027,Hal,Pro,CA,94107,US,$100.00,
+2027-01-15,Ida,Pro,calif,,U.S.,$100.00,
+2027-01-16,Jon,Pro,CA,94107,U.S.A.,$100.00,
+2027-01-17,Kim,Pro,CALIFORNIA ,,United States,€100.00,euro
+2027-01-18,Lee,Pro,"San Diego, CA",,US,$100.00,
+2027-01-19,Moe,Pro,N/A,94107,US,$100.00,
+2027-01-20,Ned,Pro,,94107,US,$100.00,
+Total,,,,,,"$2,050.00",

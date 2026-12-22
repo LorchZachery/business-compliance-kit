@@ -9,6 +9,9 @@ KIT = os.path.dirname(HERE)
 FOOTER = ("<sub>Made by Lorch Labs LLC · [lorchlabs.com](https://lorchlabs.com) · "
           "[admin@lorchlabs.com](mailto:admin@lorchlabs.com)</sub>")
 
+# Skills with no lorchlabs.com page. Take a name out when its page goes live, and add the link to the README.
+NO_PAGE_YET = {"california-saas-tax-checker", "debt-collector-call-checker"}
+
 
 def read(*p):
     with open(os.path.join(KIT, *p), encoding="utf-8") as fh:
@@ -52,7 +55,10 @@ class KitTests(unittest.TestCase):
         for p in self.parts:
             self.assertIn(f"skills/{p}", self.readme, p)
         for p in self.parts:
-            self.assertIn(f"lorchlabs.com/skills/{p}", self.readme, p)
+            if p in NO_PAGE_YET:
+                self.assertNotIn(f"lorchlabs.com/skills/{p}", self.readme, p)  # would be a dead link
+            else:
+                self.assertIn(f"lorchlabs.com/skills/{p}", self.readme, p)
 
     def test_readme_footer_and_no_personal_names(self):
         self.assertTrue(self.readme.rstrip().endswith(FOOTER))

@@ -1,0 +1,6 @@
+time,from,channel,collector,account,result,flags,note
+2026-12-30 10:00,them,call,A,1,no-answer,,
+2026-12-31 10:00,them,call,A,1,talked,,
+2027-01-01 10:00,them,text,A,1,,consent,
+2027-01-02 10:00,them,text,A,1,,consent,
+2027-01-03 10:00,them,text,A,1,,consent,

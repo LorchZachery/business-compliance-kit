@@ -1,0 +1,25 @@
+{
+  "name": "debt-collector-call-checker",
+  "version": "1.0.0",
+  "description": "Did a debt collector contact you too often? Checks a log of calls, voicemails, texts and emails against New York City's SHIELD Rule (3 contacts in 7 days, from January 1, 2027) and the federal limit of 7 calls in 7 days, then drafts a complaint. Businesses can check their own contact logs. Not legal advice.",
+  "author": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "homepage": "https://github.com/LorchZachery/business-compliance-kit",
+  "repository": "https://github.com/LorchZachery/business-compliance-kit",
+  "license": "MIT",
+  "keywords": [
+    "debt collector harassment",
+    "debt collector calls",
+    "how many times can a debt collector call",
+    "nyc shield rule",
+    "6 rcny 5-77",
+    "regulation f",
+    "fdcpa",
+    "debt collection",
+    "stop debt collector calls",
+    "call log",
+    "debt collection compliance"
+  ]
+}

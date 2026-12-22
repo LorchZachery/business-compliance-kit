@@ -1,0 +1,3 @@
+id,Customer Email,Amount,Currency,Created (UTC),access start,Customer Address State,Customer Address Country,Status
+s1,a@x.com,1200,usd,2026-12-15 10:00,1-Jan-27,CA,US,active
+s2,b@x.com,1200,usd,2027-01-10 10:00,2026-12-31 00:00,CA,US,active

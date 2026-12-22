@@ -1,0 +1,11 @@
+time,from,channel,collector,account,result,flags,note
+2027-01-04 09:10,them,call,ABC Recovery,77,no-answer,,
+2027-01-05 1:15 PM,them,voicemail,ABC Recovery,77,voicemail,,
+1/6/2027 10:00 AM,them,text,ABC Recovery,77,,,
+2027-01-07,them,letter,ABC Recovery,77,,,
+2027-01-08 21:05,them,call,ABC Recovery,77,talked,,
+2027-01-09 11:00,them,call,ABC Recovery,77,no-answer,,
+2027-01-12 12:00,me,email,ABC Recovery,77,stop,,sent stop email
+2027-01-20 12:00,them,call,ABC Recovery,77,no-answer,,
+2027-01-04 09:10,them,call,ABC Recovery,88,no-answer,,
+bad date,them,call,ABC Recovery,88,,,

@@ -1,0 +1,11 @@
+time,from,channel,collector,account,result,flags,note
+1/5/27 9am,collector,Phone call,ABC Recovery,,missed,,
+1/5/27 9:15 AM,them,VM,ABC Recovery,,Left message,,
+"Jan 6 2027 3:15pm",them,txt,ABC Recovery Inc.,,,,
+"Wed, Jan 6, 2027 3:15 PM",them,text,abc recovery,,,,
+2027-01-07,them,text msg,ABC Recovery ,,no answer,,
+yesterday,them,call,ABC Recovery,,,,
+,,,,,,,
+2027-01-08 14:00:00-05:00,them,call,ABC Recovery,,No Answer,,
+2027-01-08T14:00:00Z,them,call,ABC Recovery,,No Answer,,
+2027-01-09T02:30:00Z,them,call,ABC Recovery,,No Answer,,

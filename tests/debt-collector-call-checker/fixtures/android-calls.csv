@@ -1,0 +1,7 @@
+Name,Number,Type,Date,Time,Duration
+Unknown,+1 (800) 555-0100,Missed,01/04/2027,9:05 AM,0
+Mom,212-555-0111,Incoming,01/04/2027,9:30 AM,300
+Unknown,8005550100,Incoming,01/05/2027,10:15 AM,0:02:10
+Unknown,8005550100,Voicemail,01/06/2027,7:45 AM,20
+Me,8005550100,Outgoing,01/06/2027,8:45 AM,65
+Unknown,8005550100,Blocked,01/06/2027,9:45 AM,0

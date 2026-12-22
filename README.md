@@ -1,6 +1,6 @@
-# Business Compliance Kit: 1099s, AI Hiring Notices, Right to a Human, App Age Verification, Android Developer Verification and App Launch Review
+# Business Compliance Kit: 1099s, AI Hiring Notices, Right to a Human, App Age Verification, Android Developer Verification, App Launch Review, California SaaS Tax and Debt Collector Limits
 
-**Six free agent skills for the new rules of 2026 and 2027, in one install.** Each one reads your real files (payment exports, your ATS export, a chat transcript, your app's code, your APK) and applies rules that are newer than most AI models, as checked against the primary sources, with tested Python scripts doing the math.
+**Eight free agent skills for the new rules of 2026 and 2027, in one install.** Each one reads your real files (payment exports, your ATS export, a chat transcript, your app's code, your APK) and applies rules that are newer than most AI models, as checked against the primary sources, with tested Python scripts doing the math.
 
 Works with **Claude Code, Claude.ai, ChatGPT, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI** and any agent that supports the open [Agent Skills](https://agentskills.io) format. The scripts are plain Python 3.9+ with no dependencies and work offline on your own files.
 
@@ -26,6 +26,8 @@ Your agent picks the right skill from your question. You can also install just o
 | [App Store Age Verification](#app-store-age-verification-laws) | App developers | Texas SB 2420, Utah, Louisiana, Alabama, California AB 1043 | [lorchlabs.com/skills/app-store-age-verification](https://lorchlabs.com/skills/app-store-age-verification) |
 | [Android Developer Verification](#android-developer-verification) | Android developers | Google's developer verification rollout, 2026-2027 | [lorchlabs.com/skills/android-developer-verification](https://lorchlabs.com/skills/android-developer-verification) |
 | [App Business Review](#is-my-app-ready-to-launch) | Anyone shipping an app | Privacy law, App Store and Google Play review rules | [lorchlabs.com/skills/app-business-review](https://lorchlabs.com/skills/app-business-review) |
+| [California SaaS Tax Checker](#california-tax-on-saas-and-apps) | Anyone selling software | California SB 122 sales tax on digital products (from Jan 1 2027) | [skill](skills/california-saas-tax-checker/SKILL.md) |
+| [Debt Collector Call Checker](#debt-collector-contact-limits) | People contacted by collectors, and businesses that collect | NYC SHIELD Rule (from Jan 1 2027), federal Regulation F call limits | [skill](skills/debt-collector-call-checker/SKILL.md) |
 
 ## Who needs a 1099 for 2026?
 
@@ -51,9 +53,17 @@ Google requires apps installed on certified Android devices to come from a verif
 
 **App Business Review** reads your app's code and config and gives one ranked report: legal and privacy risks, App Store and Google Play rejection risks, business setup (LLC, D-U-N-S, developer accounts) and hosting cost per user, and drafts your App Store privacy label, PrivacyInfo.xcprivacy and Google Play Data safety answers. [Full guide](https://lorchlabs.com/skills/app-business-review) · [skill](skills/app-business-review/SKILL.md)
 
+## California tax on SaaS and apps
+
+From **January 1, 2027**, California taxes prewritten software that is downloaded or used online. **California SaaS Tax Checker** says whether what you sell is taxed, whether the app store or you collect it, and reads your Stripe, Paddle, Gumroad or Google Play export to find California customers, track the $500,000 line for out-of-state sellers and estimate the tax. [Skill](skills/california-saas-tax-checker/SKILL.md)
+
+## Debt collector contact limits
+
+From **January 1, 2027**, New York City limits collectors to **three contacts per account in seven days**, on all channels together. **Debt Collector Call Checker** checks a contact log against that rule and the federal call limits, and drafts a complaint or a stop letter. A business can use it on its own log to see when it may contact an account again. [Skill](skills/debt-collector-call-checker/SKILL.md)
+
 ## Remote MCP server
 
-Use every tool with no install from ChatGPT or any MCP client: `https://compliance-mcp.lorchlabs.com/mcp` (coming soon).
+Use the first six skills' tools with no install from any MCP client: `https://compliance-mcp.lorchlabs.com/mcp`. The California SaaS Tax Checker and Debt Collector Call Checker aren't on the server yet; install the kit to use them.
 
 ## Tests
 
