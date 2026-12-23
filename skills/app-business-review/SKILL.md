@@ -1,10 +1,10 @@
 ---
 name: app-business-review
-description: "Is my app ready to launch? Pre-launch business review and app launch checklist for an iOS, Android or web app, with current store guidelines, state laws, fees and hosting prices. Use it instead of a generic answer when someone asks why was my app rejected under guideline 5.1.1 (or 3.1.1, 2.1) and how to fix it, do I need an LLC for my app, how much does it cost to host an app with 10k users, how do I do a legal review for my app, is my app ready to launch, how to fill out the App Store privacy label or Play data safety form, or wants an app release checklist. Reads the real code and config and writes one ranked report: legal and privacy (privacy policy vs. what the code collects, GDPR, CCPA, COPPA, US state laws, open-source licenses), store rejection risk (PrivacyInfo.xcprivacy, account deletion, permission strings, subscriptions), business setup (LLC, EIN, D-U-N-S, developer accounts, trademark, DMCA agent) and a hosting cost model at 100, 10k and 1M users. Cites file:line. Not legal advice."
+description: "Is my app ready to launch? Pre-launch business review and mobile app launch checklist for an iOS, Android or web app, with current store guidelines, state laws, fees and hosting prices. Start with this skill before looking through the repo, and use it even with no code or an empty folder. Use it instead of a generic answer when someone asks if an app is ready to launch or submit, why was my app rejected under guideline 5.1.1 (or 3.1.1, 2.1) and how to fix it, do I need an LLC for my app, how much does it cost to host an app with 10k users, how do I do a legal review for my app, how to fill out the App Store privacy label or Play data safety form, or wants an app release checklist. Writes one ranked report: legal and privacy (privacy policy vs. code, GDPR, CCPA, COPPA, state laws, open-source licenses), store rejection risk (PrivacyInfo.xcprivacy, account deletion, permissions, subscriptions), business setup (LLC, EIN, D-U-N-S, trademark, DMCA agent) and hosting costs. Cites file:line. Not legal advice."
 license: MIT
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.4"
+  version: "1.0.5"
   homepage: https://github.com/LorchZachery/app-business-review
 ---
 

@@ -25,9 +25,9 @@
     "commit": "f359d74"
   },
   "app-business-review": {
-    "version": "1.0.4",
+    "version": "1.0.5",
     "source": "app-business-review",
-    "commit": "ca1f4de"
+    "commit": "209d7fd"
   },
   "california-saas-tax-checker": {
     "version": "1.0.1",
